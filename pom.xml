@@ -40,7 +40,6 @@
         <module>gulimall-cart</module>
         <module>gulimall-order</module>
         <module>gulimall-pay</module>
-        <module>gulimall-demo</module>
     </modules>
 
     <!--版本控制-->
