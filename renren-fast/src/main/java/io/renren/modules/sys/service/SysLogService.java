@@ -8,13 +8,11 @@
 
 package io.renren.modules.sys.service;
 
-
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import io.renren.common.utils.PageUtils;
 import io.renren.modules.sys.entity.SysLogEntity;
 
 import java.util.Map;
-
 
 /**
  * 系统日志

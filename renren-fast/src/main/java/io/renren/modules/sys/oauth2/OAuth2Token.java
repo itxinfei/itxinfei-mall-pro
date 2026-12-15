@@ -8,7 +8,6 @@
 
 package io.renren.modules.sys.oauth2;
 
-
 import org.apache.shiro.authc.AuthenticationToken;
 
 /**

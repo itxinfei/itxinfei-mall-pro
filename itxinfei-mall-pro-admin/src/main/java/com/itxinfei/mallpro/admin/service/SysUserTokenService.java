@@ -1,0 +1,24 @@
+package com.itxinfei.mallpro.admin.service;
+
+import com.baomidou.mybatisplus.spring.service.IService;
+import com.itxinfei.mallpro.admin.common.util.R;
+import com.itxinfei.mallpro.admin.entity.SysUserTokenEntity;
+
+/**
+ * 用户Token
+ */
+public interface SysUserTokenService extends IService<SysUserTokenEntity> {
+
+	/**
+	 * 生成token
+	 * @param userId  用户ID
+	 */
+	R createToken(long userId);
+
+	/**
+	 * 退出，修改token值
+	 * @param userId  用户ID
+	 */
+	void logout(long userId);
+
+}

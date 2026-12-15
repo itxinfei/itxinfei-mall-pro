@@ -8,7 +8,6 @@
 
 package io.renren.modules.oss.cloud;
 
-
 import io.renren.common.utils.ConfigConstant;
 import io.renren.common.utils.Constant;
 import io.renren.common.utils.SpringContextUtils;

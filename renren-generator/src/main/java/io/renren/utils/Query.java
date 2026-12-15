@@ -1,6 +1,5 @@
 package io.renren.utils;
 
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -28,7 +27,6 @@ public class Query extends LinkedHashMap<String, Object> {
         this.put("page", page);
         this.put("limit", limit);
     }
-
 
     public int getPage() {
         return page;

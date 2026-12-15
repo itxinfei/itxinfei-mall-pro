@@ -8,7 +8,7 @@
 
 package io.renren.modules.sys.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import io.renren.common.utils.MapUtils;
 import io.renren.modules.sys.dao.SysUserRoleDao;
 import io.renren.modules.sys.entity.SysUserRoleEntity;
@@ -16,8 +16,6 @@ import io.renren.modules.sys.service.SysUserRoleService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
-
 
 /**
  * 用户与角色对应关系

@@ -21,7 +21,7 @@ import java.util.List;
  */
 @Mapper
 public interface SysRoleMenuDao extends BaseMapper<SysRoleMenuEntity> {
-	
+
 	/**
 	 * 根据角色ID，获取菜单ID列表
 	 */

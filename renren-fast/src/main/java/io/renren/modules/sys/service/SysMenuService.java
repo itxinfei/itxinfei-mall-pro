@@ -8,12 +8,10 @@
 
 package io.renren.modules.sys.service;
 
-
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import io.renren.modules.sys.entity.SysMenuEntity;
 
 import java.util.List;
-
 
 /**
  * 菜单管理
@@ -34,12 +32,12 @@ public interface SysMenuService extends IService<SysMenuEntity> {
 	 * @param parentId 父菜单ID
 	 */
 	List<SysMenuEntity> queryListParentId(Long parentId);
-	
+
 	/**
 	 * 获取不包含按钮的菜单列表
 	 */
 	List<SysMenuEntity> queryNotButtonList();
-	
+
 	/**
 	 * 获取用户菜单列表
 	 */

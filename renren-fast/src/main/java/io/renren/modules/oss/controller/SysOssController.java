@@ -46,7 +46,7 @@ public class SysOssController {
     private SysConfigService sysConfigService;
 
     private final static String KEY = ConfigConstant.CLOUD_STORAGE_CONFIG_KEY;
-	
+
 	/**
 	 * 列表
 	 */
@@ -58,7 +58,6 @@ public class SysOssController {
 		return R.ok().put("page", page);
 	}
 
-
     /**
      * 云存储配置信息
      */
@@ -69,7 +68,6 @@ public class SysOssController {
 
         return R.ok().put("config", config);
     }
-
 
 	/**
 	 * 保存云存储配置信息
@@ -95,7 +93,6 @@ public class SysOssController {
 
 		return R.ok();
 	}
-	
 
 	/**
 	 * 上传文件
@@ -119,7 +116,6 @@ public class SysOssController {
 
 		return R.ok().put("url", url);
 	}
-
 
 	/**
 	 * 删除

@@ -139,7 +139,6 @@ public class GenUtils {
         }
     }
 
-
     /**
      * 列名转换成Java属性名
      */

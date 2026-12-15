@@ -36,5 +36,4 @@ public class SysUserRoleEntity implements Serializable {
 	 */
 	private Long roleId;
 
-	
 }

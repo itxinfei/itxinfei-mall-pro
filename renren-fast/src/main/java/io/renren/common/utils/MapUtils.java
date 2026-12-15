@@ -10,7 +10,6 @@ package io.renren.common.utils;
 
 import java.util.HashMap;
 
-
 /**
  * Map工具类
  *

@@ -8,7 +8,7 @@
 
 package io.renren.modules.sys.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import io.renren.modules.sys.entity.SysCaptchaEntity;
 
 import java.awt.image.BufferedImage;

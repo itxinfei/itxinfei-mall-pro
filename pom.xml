@@ -5,66 +5,85 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.1.6.RELEASE</version>
+        <version>4.0.10</version>
         <relativePath/>
     </parent>
 
-    <!--谷粒商城-->
-    <artifactId>gulimall</artifactId>
-    <groupId>com.atguigu.gulimall</groupId>
-    <version>0.0.1-SNAPSHOT</version>
+    <!--心飞商城 Pro-->
+    <artifactId>itxinfei-mall-pro</artifactId>
+    <groupId>com.itxinfei</groupId>
+    <version>1.0.0</version>
     <packaging>pom</packaging>
-    <name>gulimall</name>
-    <description>谷粒商城</description>
+    <name>itxinfei-mall-pro</name>
+    <description>心飞商城 Pro</description>
 
     <!--子模块-->
     <modules>
-        <module>gulimall-common</module>
-        <module>gulimall-coupon</module>
-        <module>gulimall-member</module>
-        <module>gulimall-product</module>
-        <module>gulimall-third-party</module>
-        <module>gulimall-ware</module>
-        <module>gulimall-core</module>
-        <module>gulimall-admin</module>
-        <module>gulimall-pms</module>
-        <module>gulimall-oms</module>
-        <module>gulimall-ums</module>
-        <module>gulimall-sms</module>
-        <module>gulimall-wms</module>
-        <module>gulimall-gateway</module>
-        <module>gulimall-search</module>
-        <module>gulimall-index</module>
-        <module>gulimall-item</module>
-        <module>gulimall-auth</module>
-        <module>gulimall-cart</module>
-        <module>gulimall-order</module>
-        <module>gulimall-pay</module>
+        <module>itxinfei-mall-pro-common</module>
+        <module>itxinfei-mall-pro-coupon</module>
+        <module>itxinfei-mall-pro-member</module>
+        <module>itxinfei-mall-pro-product</module>
+        <module>itxinfei-mall-pro-third-party</module>
+        <module>itxinfei-mall-pro-ware</module>
+        <module>itxinfei-mall-pro-core</module>
+        <module>itxinfei-mall-pro-admin</module>
+        <module>itxinfei-mall-pro-pms</module>
+        <module>itxinfei-mall-pro-oms</module>
+        <module>itxinfei-mall-pro-ums</module>
+        <module>itxinfei-mall-pro-sms</module>
+        <module>itxinfei-mall-pro-wms</module>
+        <module>itxinfei-mall-pro-gateway</module>
+        <module>itxinfei-mall-pro-search</module>
+        <module>itxinfei-mall-pro-index</module>
+        <module>itxinfei-mall-pro-item</module>
+        <module>itxinfei-mall-pro-auth</module>
+        <module>itxinfei-mall-pro-cart</module>
+        <module>itxinfei-mall-pro-order</module>
+        <module>itxinfei-mall-pro-pay</module>
     </modules>
 
-    <!--版本控制-->
+    <!--版本控制（版本号以部署手册 §2 定版为准）-->
     <properties>
-        <java.version>1.8</java.version>
-        <spring-cloud.version>Greenwich.SR2</spring-cloud.version>
-        <nacos.version>0.2.2.RELEASE</nacos.version>
-        <mybatisplus.version>3.2.0</mybatisplus.version>
-        <mysql.version>5.1.46</mysql.version>
-        <swagger.version>2.7.0</swagger.version>
-        <aliyun-sdk-oss.version>3.1.0</aliyun-sdk-oss.version>
-        <lombok.version>1.18.4</lombok.version>
-        <spring-cloud-alibaba-seata.version>2.0.0.RELEASE</spring-cloud-alibaba-seata.version>
-        <seata-all.version>0.9.0</seata-all.version>
-        <druid.version>1.1.13</druid.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>25</java.version>
+        <maven.compiler.release>25</maven.compiler.release>
+        <spring-cloud.version>2025.1.5</spring-cloud.version>
+        <spring-cloud-alibaba.version>2025.1.0.0</spring-cloud-alibaba.version>
+        <mybatisplus.version>3.5.18.1</mybatisplus.version>
+        <aliyun-sdk-oss.version>3.18.5</aliyun-sdk-oss.version>
+        <lombok.version>1.18.48</lombok.version>
         <hutool.version>5.0.7</hutool.version>
-        <kaptcha.version>0.0.9</kaptcha.version>
+        <druid.version>1.2.28</druid.version>
         <joda.time.version>2.9.9</joda.time.version>
-        <shiro.version>1.4.0</shiro.version>
+        <shiro.version>2.2.1</shiro.version>
     </properties>
+
+    <build>
+        <plugins>
+            <!-- JDK 25 下 lombok 需显式注解处理器路径 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                    <proc>full</proc>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
     <!--依赖坐标-->
     <dependencyManagement>
         <dependencies>
-            <!-- springCloud -->
+            <!-- springCloud BOM -->
             <dependency>
                 <groupId>org.springframework.cloud</groupId>
                 <artifactId>spring-cloud-dependencies</artifactId>
@@ -72,85 +91,55 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-            <!-- nacos注册中心 -->
+            <!-- springCloud Alibaba BOM（nacos 版本由它锁定） -->
             <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
-                <version>${nacos.version}</version>
-            </dependency>
-            <!-- nacos配置中心 -->
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-starter-alibaba-nacos-config</artifactId>
-                <version>${nacos.version}</version>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${spring-cloud-alibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
             </dependency>
             <!-- mybatis-plus -->
             <dependency>
                 <groupId>com.baomidou</groupId>
-                <artifactId>mybatis-plus-boot-starter</artifactId>
+                <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
                 <version>${mybatisplus.version}</version>
             </dependency>
-            <!-- mysql -->
             <dependency>
-                <groupId>mysql</groupId>
-                <artifactId>mysql-connector-java</artifactId>
-                <version>${mysql.version}</version>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-jsqlparser</artifactId>
+                <version>${mybatisplus.version}</version>
             </dependency>
-            <!--swagger-->
-            <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger2</artifactId>
-                <version>${swagger.version}</version>
-            </dependency>
-            <!--swagger ui-->
-            <dependency>
-                <groupId>io.springfox</groupId>
-                <artifactId>springfox-swagger-ui</artifactId>
-                <version>${swagger.version}</version>
-            </dependency>
+            <!-- 对象存储 -->
             <dependency>
                 <groupId>com.aliyun.oss</groupId>
                 <artifactId>aliyun-sdk-oss</artifactId>
                 <version>${aliyun-sdk-oss.version}</version>
             </dependency>
+            <!-- seata（2.0 起归 Apache） -->
             <dependency>
-                <groupId>org.projectlombok</groupId>
-                <artifactId>lombok</artifactId>
-                <version>${lombok.version}</version>
+                <groupId>org.apache.seata</groupId>
+                <artifactId>seata-spring-boot-starter</artifactId>
+                <version>2.6.0</version>
             </dependency>
-            <!-- seata -->
-            <dependency>
-                <groupId>com.alibaba.cloud</groupId>
-                <artifactId>spring-cloud-alibaba-seata</artifactId>
-                <version>${spring-cloud-alibaba-seata.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>io.seata</groupId>
-                <artifactId>seata-all</artifactId>
-                <version>${seata-all.version}</version>
-            </dependency>
-            <!-- hutool工具包-->
+            <!-- hutool 工具包 -->
             <dependency>
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
             </dependency>
+            <!-- druid（Boot 4 专用 starter） -->
             <dependency>
                 <groupId>com.alibaba</groupId>
-                <artifactId>druid-spring-boot-starter</artifactId>
+                <artifactId>druid-spring-boot-4-starter</artifactId>
                 <version>${druid.version}</version>
-            </dependency>
-            <!-- 生成验证码 -->
-            <dependency>
-                <groupId>com.github.axet</groupId>
-                <artifactId>kaptcha</artifactId>
-                <version>${kaptcha.version}</version>
             </dependency>
             <dependency>
                 <groupId>joda-time</groupId>
                 <artifactId>joda-time</artifactId>
                 <version>${joda.time.version}</version>
             </dependency>
+            <!-- shiro 2.2.1（Boot 4 走 jakarta classifier） -->
             <dependency>
                 <groupId>org.apache.shiro</groupId>
                 <artifactId>shiro-core</artifactId>
@@ -158,8 +147,21 @@
             </dependency>
             <dependency>
                 <groupId>org.apache.shiro</groupId>
-                <artifactId>shiro-spring</artifactId>
+                <artifactId>shiro-web</artifactId>
                 <version>${shiro.version}</version>
+                <classifier>jakarta</classifier>
+            </dependency>
+            <!-- fastjson 1.x API 兼容包 -->
+            <dependency>
+                <groupId>com.alibaba</groupId>
+                <artifactId>fastjson</artifactId>
+                <version>2.0.58</version>
+            </dependency>
+            <!-- httpclient 4.x（Boot BOM 不覆盖） -->
+            <dependency>
+                <groupId>org.apache.httpcomponents</groupId>
+                <artifactId>httpclient</artifactId>
+                <version>4.5.14</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

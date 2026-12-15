@@ -8,7 +8,6 @@
 
 package io.renren.datasource.aspect;
 
-
 import io.renren.datasource.annotation.DataSource;
 import io.renren.datasource.config.DynamicContextHolder;
 import org.aspectj.lang.ProceedingJoinPoint;

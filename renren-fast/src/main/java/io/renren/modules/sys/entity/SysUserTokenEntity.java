@@ -16,7 +16,6 @@ import lombok.Data;
 import java.io.Serializable;
 import java.util.Date;
 
-
 /**
  * 系统用户Token
  *
@@ -26,7 +25,7 @@ import java.util.Date;
 @TableName("sys_user_token")
 public class SysUserTokenEntity implements Serializable {
 	private static final long serialVersionUID = 1L;
-	
+
 	//用户ID
 	@TableId(type = IdType.INPUT)
 	private Long userId;

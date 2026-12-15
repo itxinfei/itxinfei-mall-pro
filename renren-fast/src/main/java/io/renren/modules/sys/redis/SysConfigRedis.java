@@ -8,7 +8,6 @@
 
 package io.renren.modules.sys.redis;
 
-
 import io.renren.common.utils.RedisKeys;
 import io.renren.common.utils.RedisUtils;
 import io.renren.modules.sys.entity.SysConfigEntity;
