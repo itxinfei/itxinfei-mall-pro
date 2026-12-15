@@ -78,7 +78,7 @@ CREATE TABLE `ums_member` (
 /*Data for the table `ums_member` */
 
 insert  into `ums_member`(`id`,`level_id`,`username`,`password`,`nickname`,`mobile`,`email`,`salt`,`header`,`gender`,`birth`,`city`,`job`,`sign`,`source_type`,`integration`,`growth`,`status`,`create_time`) values 
-(1,0,'admin','76494c0a67bd3a77f516f83c7a5e616b',NULL,'13657177663','31346337@qq.com','1fa18713813a42dda01216df2579b4ab',NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,0,1,'2020-01-28 16:18:53');
+(1,0,'admin','76494c0a67bd3a77f516f83c7a5e616b',NULL,'13657177663','itxinfei@gmail.com','1fa18713813a42dda01216df2579b4ab',NULL,NULL,NULL,NULL,NULL,NULL,NULL,0,0,1,'2020-01-28 16:18:53');
 
 /*Table structure for table `ums_member_collect_spu` */
 

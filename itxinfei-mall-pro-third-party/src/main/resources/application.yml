@@ -8,7 +8,7 @@ spring:
       secret-key: ${ALIYUN_SECRET_KEY:}
       oss:
         endpoint: oss-cn-beijing.aliyuncs.com
-        bucket: gulimall-hello
+        bucket: YOUR_OSS_BUCKET
 
   application:
     name: gulimall-third-party
