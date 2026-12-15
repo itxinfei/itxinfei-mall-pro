@@ -27,6 +27,9 @@
   <img alt="Kaptcha" src="https://img.shields.io/badge/Kaptcha-0.0.9-purple">
   <img alt="Joda-Time" src="https://img.shields.io/badge/Joda-Time-2.9.9-brown">
 </p>
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-mall-pro/badge/star.svg?theme=gvp" alt="star" /></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/members"><img src="https://gitee.com/itxinfei/itxinfei-mall-pro/badge/fork.svg?theme=gvp" alt="fork" /></a>
 </p>
 
 
@@ -41,6 +44,16 @@
 - **开箱即用**：提供完整电商功能模块，降低二次开发成本  
 - **技术前沿**：采用Spring Cloud Alibaba、RocketMQ、Seata等主流技术栈  
 - **数据驱动**：集成ECharts可视化报表，支持实时销售分析  
+
+### 🎯 痛点与解法  
+
+| 你关心的 | 这套怎么解 |
+|---|---|
+| 单体电商撑不住并发、难水平扩展 | 微服务架构 + Gateway + Sentinel，按服务水平扩展 |
+| 商品、订单、支付各写一套，模式切换成本高 | 模块化设计适配 B2C / B2B / 团购多种电商模式 |
+| 下单扣库存与支付状态不一致 | RocketMQ 异步消息 + Seata 分布式事务保障一致性 |
+| 大促查询慢、数据库压力大 | Redis 缓存 + ClickHouse 分析，读写分离 |
+| 看不到实时经营数据 | ECharts 可视化报表，Prometheus + Grafana 监控 |
 
 ---
 
@@ -87,6 +100,15 @@
 | **数据层**   | MySQL 8.0 + Redis 6.2 + ClickHouse 22.3                                |
 | **中间件**   | Nacos 2.1 + Seata 1.6 + XXL-JOB                                        |
 | **监控**     | Prometheus + Grafana + SkyWalking                                       |
+
+## 关键数字
+
+以上是工程结构与版本统计，不是性能压测数据：
+
+- **3 类端口**：后台管理端（Vue3）、用户端 App（Weex）、商家入驻端（React）
+- **7 层技术栈**：前端 / 网关 / 服务 / 消息队列 / 数据 / 中间件 / 监控，共 20+ 组件
+- 核心版本：Spring Cloud Gateway + Sentinel，RocketMQ 4.9 / Kafka 3.0，MySQL 8.0 / Redis 6.2 / ClickHouse 22.3，Nacos 2.1 / Seata 1.6
+- **4 条核心流程**：商品上架、下单、支付回调、售后退款
 
 ---
 
@@ -194,6 +216,12 @@ mvn clean install && java -jar gmall-gateway.jar
    - 关键指标监控：`/actuator/prometheus`  
 
 ---
+
+## 边界
+
+- 这是电商平台学习 / 二次开发工程，未附在线演示站，未做生产级压测与安全审计。
+- 部署依赖 JDK、Maven、Docker 及 Nacos / Redis / RocketMQ 等中间件，数据需按 `sql/` 脚本初始化。
+- 支付回调、分布式事务等链路请在接入真实支付渠道前自行完整验证。
 
 ## License
 
