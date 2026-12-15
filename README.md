@@ -6,6 +6,9 @@
 **一站式电商解决方案 | 支持商品管理、订单处理、支付集成、用户系统**  
 </div>
 
+> 官网：<https://itxinfei-mall-pro.pages.dev/> ｜ 演示：<https://itxinfei-mall-pro.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-mall-pro> · <https://github.com/itxinfei/itxinfei-mall-pro>
+
+
 <p align="center">
   <img alt="JDK" src="https://img.shields.io/badge/JDK-1.8%2B-brightgreen">
   <img alt="Maven" src="https://img.shields.io/badge/Maven-3.x%2B-yellowgreen">
