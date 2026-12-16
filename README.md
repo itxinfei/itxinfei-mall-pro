@@ -71,14 +71,13 @@
 
 ## 📐 项目架构  
 ### 系统架构全景  
-![系统架构](docs/%E8%B0%B7%E7%B2%92%E5%95%86%E5%9F%8E-%E5%BE%AE%E6%9C%8D%E5%8A%A1%E6%9E%B6%E6%9E%84%E5%9B%BE.jpg)
+![系统架构](docs/mall-pro-architecture.svg)
 **核心设计原则**：  
 - **微服务化**：基于Spring Cloud Alibaba拆分为8大业务域  
 - **数据分层**：OLTP（MySQL）与OLAP（ClickHouse）分离  
 - **多级缓存**：Redis热点缓存 + Caffeine本地缓存  
 
 ### 微服务架构详解  
-![微服务架构](docs/%E8%B0%B7%E7%B2%92%E5%95%86%E5%9F%8E-%E5%BE%AE%E6%9C%8D%E5%8A%A1%E6%9E%B6%E6%9E%84%E5%9B%BE2.png)
 **服务划分**：  
 1. **gmall-auth**：统一鉴权中心（JWT + OAuth2）  
 2. **gmall-gateway**：API网关（路由/限流/熔断）  
