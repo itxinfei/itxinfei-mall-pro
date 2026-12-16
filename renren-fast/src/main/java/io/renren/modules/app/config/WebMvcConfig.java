@@ -32,7 +32,9 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(authorizationInterceptor).addPathPatterns("/app/**");
+        // 接管原 Shiro 过滤链：/app/** 与 /sys/** 统一走 JWT 校验拦截器，匿名入口由拦截器内部白名单放行
+        registry.addInterceptor(authorizationInterceptor)
+                .addPathPatterns("/app/**", "/sys/**");
     }
 
     @Override

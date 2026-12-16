@@ -15,7 +15,7 @@ import io.renren.common.utils.IPUtils;
 import io.renren.modules.sys.entity.SysLogEntity;
 import io.renren.modules.sys.entity.SysUserEntity;
 import io.renren.modules.sys.service.SysLogService;
-import org.apache.shiro.SecurityUtils;
+
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -88,9 +88,11 @@ public class SysLogAspect {
 		//设置IP地址
 		sysLog.setIp(IPUtils.getIpAddr(request));
 
-		//用户名
-		String username = ((SysUserEntity) SecurityUtils.getSubject().getPrincipal()).getUsername();
-		sysLog.setUsername(username);
+		//用户名（迁移后从 request 属性取，替代原 Shiro Subject principal）
+		SysUserEntity user = (SysUserEntity) request.getAttribute("userEntity") /* key 与 AuthorizationInterceptor.USER_ENTITY 一致 */;
+		if (user != null) {
+			sysLog.setUsername(user.getUsername());
+		}
 
 		sysLog.setTime(time);
 		sysLog.setCreateDate(new Date());

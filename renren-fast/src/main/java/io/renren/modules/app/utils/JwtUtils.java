@@ -10,16 +10,20 @@ package io.renren.modules.app.utils;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.security.Keys;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
 import java.util.Date;
 
 /**
  * jwt工具类
+ * <p>
+ * jjwt 0.13.0 API 已废弃旧式 builder/parser，新 API 需显式 SecretKey 与构建后的 parser。
  *
  * @author Mark sunlightcs@gmail.com
  */
@@ -41,21 +45,21 @@ public class JwtUtils {
         Date expireDate = new Date(nowDate.getTime() + expire * 1000);
 
         return Jwts.builder()
-                .setHeaderParam("typ", "JWT")
-                .setSubject(userId+"")
-                .setIssuedAt(nowDate)
-                .setExpiration(expireDate)
-                .signWith(SignatureAlgorithm.HS512, secret)
+                .subject(userId + "")
+                .issuedAt(nowDate)
+                .expiration(expireDate)
+                .signWith(key())
                 .compact();
     }
 
     public Claims getClaimByToken(String token) {
         try {
             return Jwts.parser()
-                    .setSigningKey(secret)
-                    .parseClaimsJws(token)
-                    .getBody();
-        }catch (Exception e){
+                    .verifyWith(key())
+                    .build()
+                    .parseSignedClaims(token)
+                    .getPayload();
+        } catch (Exception e) {
             logger.debug("validate is token error ", e);
             return null;
         }
@@ -67,6 +71,10 @@ public class JwtUtils {
      */
     public boolean isTokenExpired(Date expiration) {
         return expiration.before(new Date());
+    }
+
+    private SecretKey key() {
+        return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
     public String getSecret() {
