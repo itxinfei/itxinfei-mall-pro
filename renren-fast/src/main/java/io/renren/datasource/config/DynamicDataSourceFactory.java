@@ -19,8 +19,9 @@ import java.sql.SQLException;
  * @author Mark sunlightcs@gmail.com
  * @since 1.0.0
  */
-public class DynamicDataSourceFactory {
-
+public class DynamicDataSourceFactory 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(DynamicDataSourceFactory.class);
     public static DruidDataSource buildDruidDataSource(DataSourceProperties properties) {
         DruidDataSource druidDataSource = new DruidDataSource();
         druidDataSource.setDriverClassName(properties.getDriverClassName());
@@ -47,7 +48,7 @@ public class DynamicDataSourceFactory {
             druidDataSource.setFilters(properties.getFilters());
             druidDataSource.init();
         } catch (SQLException e) {
-            e.printStackTrace();
+            log.error("buildDruidDataSource", e);
         }
         return druidDataSource;
     }

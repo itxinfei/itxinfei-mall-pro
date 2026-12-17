@@ -40,8 +40,9 @@ import java.util.stream.Collectors;
  */
 @Service
 @Slf4j
-public class OrderService {
-	@Autowired
+public class OrderService 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OrderService.class);
 	private StringRedisTemplate redisTemplate;
 	@Autowired
 	private ThreadPoolExecutor threadPoolExecutor;
@@ -162,7 +163,7 @@ public class OrderService {
 		try {
 			order = omsFeign.saveOrder(submitVO);
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("submit", e);
 			// 发送消息给wms,解锁对应的库存 (补偿机制) 订单创建失败.马上释放库存
 			try {
 				this.amqpTemplate.convertAndSend("gmall-cart-exchange", "cart.unlock", orderToken);
@@ -189,7 +190,7 @@ public class OrderService {
 		try {
 			this.amqpTemplate.convertAndSend("GMALL-ORDER-EXCHANGE", "order.pay", payVo);
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("submit", e);
 			log.error("订单[{}]支付异常", order.getOrderSn());
 		}
 

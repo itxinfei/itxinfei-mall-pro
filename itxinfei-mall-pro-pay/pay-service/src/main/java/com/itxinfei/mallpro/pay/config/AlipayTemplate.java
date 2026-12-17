@@ -12,8 +12,9 @@ import org.springframework.stereotype.Component;
 @ConfigurationProperties(prefix = "alipay")
 @Component
 @Data
-public class AlipayTemplate {
-
+public class AlipayTemplate 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AlipayTemplate.class);
     //在支付宝创建的应用的id
     private   String app_id;
 
@@ -69,7 +70,7 @@ public class AlipayTemplate {
         String result = alipayClient.pageExecute(alipayRequest).getBody();
 
         //会收到支付宝的响应，响应的是一个页面，只要浏览器显示这个页面，就会自动来到支付宝的收银台页面
-        System.out.println("支付宝的响应："+result);
+        log.info("支付宝的响应：{}", result);
 
         return result;
 

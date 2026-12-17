@@ -11,8 +11,9 @@ import org.springframework.test.context.junit4.SpringRunner;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class RedisTest {
-	@Autowired
+public class RedisTest 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(RedisTest.class);
 	private RedisUtils redisUtils;
 
 	@Test
@@ -21,7 +22,7 @@ public class RedisTest {
 		user.setEmail("qqq@qq.com");
 		redisUtils.set("user", user);
 
-		System.out.println(ToStringBuilder.reflectionToString(redisUtils.get("user", SysUserEntity.class)));
+		log.info("{}", ToStringBuilder.reflectionToString(redisUtils.get("user", SysUserEntity.class)));
 	}
 
 }

@@ -17,8 +17,9 @@ import org.springframework.stereotype.Component;
  * @since 2020/2/1 13:19
  */
 @Component
-public class PayConsumer {
-	@Autowired
+public class PayConsumer 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(PayConsumer.class);
 	private AlipayTemplate alipayTemplate;
 
 	/**
@@ -36,7 +37,7 @@ public class PayConsumer {
 		try {
 			String form = alipayTemplate.pay(payVo);
 		} catch (AlipayApiException e) {
-			e.printStackTrace();
+			log.error("pay", e);
 		}
 
 	}

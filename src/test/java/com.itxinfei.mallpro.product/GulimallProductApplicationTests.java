@@ -28,8 +28,9 @@ import java.util.List;
 @Slf4j
 @RunWith(SpringRunner.class)
 @SpringBootTest
-public class GulimallProductApplicationTests {
-
+public class GulimallProductApplicationTests 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GulimallProductApplicationTests.class);
     @Autowired
     BrandService brandService;
 
@@ -58,7 +59,7 @@ public class GulimallProductApplicationTests {
 
         List<BrandEntity> list = brandService.list(new QueryWrapper<BrandEntity>().eq("brand_id", 1L));
         list.forEach((item) -> {
-            System.out.println(item);
+            log.info("{}", item);
         });
 
     }

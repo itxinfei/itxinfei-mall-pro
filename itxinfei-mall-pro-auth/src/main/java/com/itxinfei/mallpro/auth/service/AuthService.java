@@ -16,8 +16,9 @@ import java.util.Map;
  * @since 2020/1/28 15:06
  */
 @Service
-public class AuthService {
-	@Autowired
+public class AuthService 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AuthService.class);
 	private GmallUmsFeign gmallUmsFeign;
 	@Autowired
 	private JwtProperties jwtProperties;
@@ -39,7 +40,7 @@ public class AuthService {
 		try {
 			return JwtUtils.generateToken(map, jwtProperties.getPrivateKey(), jwtProperties.getExpire());
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("accredit", e);
 		}
 
 		return null;

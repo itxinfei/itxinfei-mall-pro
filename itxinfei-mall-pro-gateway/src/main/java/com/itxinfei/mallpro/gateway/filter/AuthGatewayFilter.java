@@ -21,8 +21,9 @@ import reactor.core.publisher.Mono;
  * 过滤器
  */
 @Component
-public class AuthGatewayFilter implements GatewayFilter {
-	@Autowired
+public class AuthGatewayFilter implements GatewayFilter 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AuthGatewayFilter.class);
 	private JwtProperties jwtProperties;
 
 	/**
@@ -50,7 +51,7 @@ public class AuthGatewayFilter implements GatewayFilter {
 			// 校验cookie
 			JwtUtils.getInfoFromToken(cookie.getValue(), this.jwtProperties.getPublicKey());
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("filter", e);
 			// 校验失败，响应未认证
 			response.setStatusCode(HttpStatus.UNAUTHORIZED);
 			return response.setComplete();

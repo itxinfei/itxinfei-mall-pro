@@ -22,8 +22,9 @@ import java.net.NetworkInterface;
  *
  * @author Polim
  */
-public class IdWorker {
-    // 时间起始标记点，作为基准，一般取系统的最近时间（一旦确定不能变动）
+public class IdWorker 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(IdWorker.class);
     private final static long twepoch = 1288834974657L;
     // 机器标识位数
     private final static long workerIdBits = 5L;
@@ -154,7 +155,7 @@ public class IdWorker {
                 id = id % (maxDatacenterId + 1);
             }
         } catch (Exception e) {
-            System.out.println(" getDatacenterId: " + e.getMessage());
+            log.info(" getDatacenterId: {}", e.getMessage());
         }
         return id;
     }

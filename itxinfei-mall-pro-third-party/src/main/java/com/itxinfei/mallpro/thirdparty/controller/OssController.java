@@ -16,8 +16,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @RestController
-public class OssController {
-
+public class OssController 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(OssController.class);
     @Autowired
     OSS ossClient;
 
@@ -65,7 +66,7 @@ public class OssController {
 
         } catch (Exception e) {
             // Assert.fail(e.getMessage());
-            System.out.println(e.getMessage());
+            log.info("{}", e.getMessage());
         }
 
         return R.ok().put("data",respMap);

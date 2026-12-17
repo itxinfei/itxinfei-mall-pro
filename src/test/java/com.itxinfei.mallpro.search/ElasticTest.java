@@ -24,8 +24,9 @@ import java.util.stream.Collectors;
  */
 @SpringBootTest
 @RunWith(SpringRunner.class)
-public class ElasticTest {
-	@Autowired
+public class ElasticTest 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(ElasticTest.class);
 	private ElasticsearchTemplate elasticsearchTemplate;
 	@Autowired
 	private GmallPmsFeign gmallPmsFeign;
@@ -57,7 +58,7 @@ public class ElasticTest {
 				try {
 					goods = this.buildGoods(e);
 				} catch (Exception ex) {
-					ex.printStackTrace();
+					log.error("importData", e);
 				}
 				return goods;
 			}).collect(Collectors.toList());

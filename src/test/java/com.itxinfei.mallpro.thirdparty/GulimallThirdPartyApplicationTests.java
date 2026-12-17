@@ -10,8 +10,9 @@ import java.io.FileNotFoundException;
 import java.io.InputStream;
 
 @SpringBootTest
-class GulimallThirdPartyApplicationTests {
-
+class GulimallThirdPartyApplicationTests 
+{
+private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(GulimallThirdPartyApplicationTests.class);
     @Test
     void contextLoads() {
 
@@ -39,6 +40,6 @@ class GulimallThirdPartyApplicationTests {
         // 关闭OSSClient。
         ossClient.shutdown();
 
-        System.out.println("上传完成...");
+        log.info());
     }
 }
