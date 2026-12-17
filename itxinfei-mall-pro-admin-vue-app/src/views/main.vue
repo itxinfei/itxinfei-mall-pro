@@ -8,7 +8,7 @@
       <main-navbar />
       <main-sidebar />
       <div class="site-content__wrapper" :style="{ 'min-height': documentClientHeight + 'px' }">
-        <main-content v-if="!$store.state.common.contentIsNeedRefresh" />
+        <main-content v-if="!contentIsNeedRefresh" />
       </div>
     </template>
   </div>
@@ -18,14 +18,16 @@
   import MainNavbar from './main-navbar'
   import MainSidebar from './main-sidebar'
   import MainContent from './main-content'
+  import { useCommonStore } from '@/store'
+  import { useUserStore } from '@/store'
   export default {
     provide () {
       return {
-        // 刷新
+        // 刷新（惰性取 store，保证 provide 在 created 之前解析也安全）
         refresh () {
-          this.$store.commit('common/updateContentIsNeedRefresh', true)
+          useCommonStore().updateContentIsNeedRefresh(true)
           this.$nextTick(() => {
-            this.$store.commit('common/updateContentIsNeedRefresh', false)
+            useCommonStore().updateContentIsNeedRefresh(false)
           })
         }
       }
@@ -42,19 +44,22 @@
     },
     computed: {
       documentClientHeight: {
-        get () { return this.$store.state.common.documentClientHeight },
-        set (val) { this.$store.commit('common/updateDocumentClientHeight', val) }
+        get () { return useCommonStore().documentClientHeight },
+        set (val) { useCommonStore().updateDocumentClientHeight(val) }
       },
       sidebarFold: {
-        get () { return this.$store.state.common.sidebarFold }
+        get () { return useCommonStore().sidebarFold }
+      },
+      contentIsNeedRefresh: {
+        get () { return useCommonStore().contentIsNeedRefresh }
       },
       userId: {
-        get () { return this.$store.state.user.id },
-        set (val) { this.$store.commit('user/updateId', val) }
+        get () { return useUserStore().id },
+        set (val) { useUserStore().id = val }
       },
       userName: {
-        get () { return this.$store.state.user.name },
-        set (val) { this.$store.commit('user/updateName', val) }
+        get () { return useUserStore().name },
+        set (val) { useUserStore().name = val }
       }
     },
     created () {

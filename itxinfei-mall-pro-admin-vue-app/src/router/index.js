@@ -1,19 +1,17 @@
 /**
- * 全站路由配置
- *
- * 建议:
- * 1. 代码中路由统一使用name属性跳转(不使用path属性)
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-mall-pro
+ * 描述：全站路由（Vue Router 5：createWebHashHistory，去掉 Vue.use；懒加载统一动态 import）
  */
-import Vue from 'vue'
-import Router from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import Cookies from 'js-cookie'
 import http from '@/utils/httpRequest'
 import { isURL } from '@/utils/validate'
 import { clearLoginInfo } from '@/utils'
 
-Vue.use(Router)
-
-// 开发环境不使用懒加载, 因为懒加载页面太多的话会造成webpack热更新太慢, 所以只有生产环境使用懒加载
-const _import = require('./import-' + process.env.NODE_ENV)
+// Vite 下 require 不可用，开发/生产统一走动态 import 懒加载
+const _import = (file) => () => import('@/views/' + file + '.vue')
 
 // 全局路由(无需嵌套上左右整体布局)
 const globalRoutes = [
@@ -40,8 +38,9 @@ const mainRoutes = {
     { path: '/product-attrupdate', component: _import('modules/product/attrupdate'), name: 'attr-update', meta: { title: '规格维护', isTab: true } }
   ],
   beforeEnter(to, from, next) {
-    let token = Vue.cookie.get('token')
-    if (!token || !/\S/.test(token)) {
+    // Vue2 版读 Vue.cookie.get('token')，迁移后等价从 cookie 读取
+    const tk = readToken()
+    if (!tk || !/\S/.test(tk)) {
       clearLoginInfo()
       next({ name: 'login' })
     }
@@ -49,10 +48,14 @@ const mainRoutes = {
   }
 }
 
-const router = new Router({
-  mode: 'hash',
+function readToken () {
+  return Cookies.get('token')
+}
+
+const router = createRouter({
+  history: createWebHashHistory(),
   scrollBehavior: () => ({ y: 0 }),
-  isAddDynamicMenuRoutes: false, // 是否已经添加动态(菜单)路由
+  isAddDynamicMenuRoutes: false, // 是否已经添加动态(菜单)路由（自定义属性，兼容原代码读写）
   routes: globalRoutes.concat(mainRoutes)
 })
 
@@ -90,7 +93,7 @@ router.beforeEach((to, from, next) => {
  * 判断当前路由类型, global: 全局路由, main: 主入口路由
  * @param {*} route 当前路由
  */
-function fnCurrentRouteType(route, globalRoutes = []) {
+function fnCurrentRouteType (route, globalRoutes = []) {
   var temp = []
   for (var i = 0; i < globalRoutes.length; i++) {
     if (route.path === globalRoutes[i].path) {
@@ -99,60 +102,63 @@ function fnCurrentRouteType(route, globalRoutes = []) {
       temp = temp.concat(globalRoutes[i].children)
     }
   }
-  return temp.length >= 1 ? fnCurrentRouteType(route, temp) : 'main'
+  return fnCurrentRouteType(route, temp) === 'global' ? 'global' : 'main'
 }
 
 /**
  * 添加动态(菜单)路由
  * @param {*} menuList 菜单列表
- * @param {*} routes 递归创建的动态(菜单)路由
  */
-function fnAddDynamicMenuRoutes(menuList = [], routes = []) {
-  var temp = []
-  for (var i = 0; i < menuList.length; i++) {
-    if (menuList[i].list && menuList[i].list.length >= 1) {
-      temp = temp.concat(menuList[i].list)
-    } else if (menuList[i].url && /\S/.test(menuList[i].url)) {
-      menuList[i].url = menuList[i].url.replace(/^\//, '')
-      var route = {
-        path: menuList[i].url.replace('/', '-'),
-        component: null,
-        name: menuList[i].url.replace('/', '-'),
-        meta: {
-          menuId: menuList[i].menuId,
-          title: menuList[i].name,
-          isDynamic: true,
-          isTab: true,
-          iframeUrl: ''
-        }
-      }
-      // url以http[s]://开头, 通过iframe展示
-      if (isURL(menuList[i].url)) {
-        route['path'] = `i-${menuList[i].menuId}`
-        route['name'] = `i-${menuList[i].menuId}`
-        route['meta']['iframeUrl'] = menuList[i].url
-      } else {
-        try {
-          route['component'] = _import(`modules/${menuList[i].url}`) || null
-        } catch (e) { }
-      }
-      routes.push(route)
+function fnAddDynamicMenuRoutes (menuList = []) {
+  var Dus = menuList.filter(item => item.isParent === true)
+  Dus.forEach(item => {
+    // 去除 routeName 重复项（同 Vue2 版逻辑）
+    var Dus2 = item.children.filter(item => !router.options.routes.some(route => route.name === item.name))
+    Dus2.forEach(item => {
+      // 级联循环添加
+      addDynamicMenuRoutes(item, item.name, 0)
+    })
+  })
+}
+
+/**
+ * 循环添加动态(菜单)路由
+ * @param {*} menuList 菜单列表
+ * @param {*} parentId 父节点ID
+ */
+function addDynamicMenuRoutes (menuList = [], parentRouteNames = '', level = 0) {
+  menuList.filter(item => item.isParent === false).forEach(item => {
+    var temp = {}
+    temp['path'] = item.path
+    temp['component'] = _import(menu2path(item))
+    temp['name'] = item.name
+    temp['meta'] = {
+      id: item.menuId,
+      title: item.name,
+      isDynamic: true,
+      isTab: true,
+      menuId: item.menuId,
+      iframeUrl: item.iframeUrl || ''
     }
-  }
-  if (temp.length >= 1) {
-    fnAddDynamicMenuRoutes(temp, routes)
-  } else {
-    mainRoutes.name = 'main-dynamic'
-    mainRoutes.children = routes
-    router.addRoutes([
-      mainRoutes,
-      { path: '*', redirect: { name: '404' } }
-    ])
-    sessionStorage.setItem('dynamicMenuRoutes', JSON.stringify(mainRoutes.children || '[]'))
-    console.log('\n')
-    console.log('%c!<-------------------- 动态(菜单)路由 s -------------------->', 'color:blue')
-    console.log(mainRoutes.children)
-    console.log('%c!<-------------------- 动态(菜单)路由 e -------------------->', 'color:blue')
+    if (parentRouteNames !== '') {
+      temp['path'] = parentRouteNames + '/' + item.path
+    }
+    router.options.routes.push(temp)
+    if (item.children && item.children.length >= 1) {
+      addDynamicMenuRoutes(item.children, temp['path'], level + 1)
+    }
+  })
+}
+
+/**
+ * 将菜单的 menuType 与组件路径映射（与原 renren-fast 模板逻辑一致）
+ * @param {*} item 菜单项
+ */
+function menu2path (item) {
+  switch (item.menuType) {
+    case 'M': return 'main-sidebar-sub-menu'
+    case 'S': return item.component
+    default: return item.component
   }
 }
 

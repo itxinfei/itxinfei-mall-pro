@@ -15,29 +15,31 @@
       @node-drop="handleDrop"
       ref="menuTree"
     >
-      <span class="custom-tree-node" slot-scope="{ node, data }">
-        <span>{{ node.label }}</span>
-        <span>
-          <el-button
-            v-if="node.level <=2"
-            type="text"
-            size="mini"
-            @click="() => append(data)"
-          >Append</el-button>
-          <el-button type="text" size="mini" @click="edit(data)">edit</el-button>
-          <el-button
-            v-if="node.childNodes.length==0"
-            type="text"
-            size="mini"
-            @click="() => remove(node, data)"
-          >Delete</el-button>
+      <template #default="{ node, data }">
+        <span class="custom-tree-node">
+          <span>{{ node.label }}</span>
+          <span>
+            <el-button
+              v-if="node.level <=2"
+              type="text"
+              size="small"
+              @click="() => append(data)"
+            >Append</el-button>
+            <el-button type="text" size="small" @click="edit(data)">edit</el-button>
+            <el-button
+              v-if="node.childNodes.length==0"
+              type="text"
+              size="small"
+              @click="() => remove(node, data)"
+            >Delete</el-button>
+          </span>
         </span>
-      </span>
+      </template>
     </el-tree>
 
     <el-dialog
       :title="title"
-      :visible.sync="dialogVisible"
+      v-model="dialogVisible"
       width="30%"
       :close-on-click-modal="false"
     >
@@ -52,10 +54,12 @@
           <el-input v-model="category.productUnit" autocomplete="off"></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer>
+        <span class="dialog-footer">
         <el-button @click="dialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="submitData">确 定</el-button>
       </span>
+      </template>
     </el-dialog>
   </div>
 </template>
@@ -374,8 +378,8 @@ export default {
   beforeMount() {}, //生命周期 - 挂载之前
   beforeUpdate() {}, //生命周期 - 更新之前
   updated() {}, //生命周期 - 更新之后
-  beforeDestroy() {}, //生命周期 - 销毁之前
-  destroyed() {}, //生命周期 - 销毁完成
+  beforeUnmount() {}, //生命周期 - 销毁之前
+  unmounted() {}, //生命周期 - 销毁完成
   activated() {} //如果页面有keep-alive缓存功能，这个函数会触发
 };
 </script>

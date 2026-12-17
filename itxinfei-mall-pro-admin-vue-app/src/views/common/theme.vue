@@ -17,15 +17,16 @@
 </template>
 
 <script>
+  import { useCommonStore } from '@/store'
   export default {
     computed: {
       navbarLayoutType: {
-        get () { return this.$store.state.common.navbarLayoutType },
-        set (val) { this.$store.commit('common/updateNavbarLayoutType', val) }
+        get () { return useCommonStore().navbarLayoutType },
+        set (val) { useCommonStore().updateNavbarLayoutType(val) }
       },
       sidebarLayoutSkin: {
-        get () { return this.$store.state.common.sidebarLayoutSkin },
-        set (val) { this.$store.commit('common/updateSidebarLayoutSkin', val) }
+        get () { return useCommonStore().sidebarLayoutSkin },
+        set (val) { useCommonStore().updateSidebarLayoutSkin(val) }
       }
     }
   }

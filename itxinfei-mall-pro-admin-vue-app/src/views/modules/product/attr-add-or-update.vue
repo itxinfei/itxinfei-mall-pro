@@ -2,11 +2,11 @@
   <el-dialog
     :title="!dataForm.id ? '新增' : '修改'"
     :close-on-click-modal="false"
-    :visible.sync="visible"
+    v-model="visible"
     @closed="dialogClose"
   >
     <el-form :model="dataForm" :rules="dataRule" ref="dataForm" label-width="120px">
-      <!--       @keyup.enter.native="dataFormSubmit()" -->
+      <!--       @keyup.enter="dataFormSubmit()" -->
       <el-form-item label="属性名" prop="attrName">
         <el-input v-model="dataForm.attrName" placeholder="属性名"></el-input>
       </el-form-item>
@@ -42,7 +42,7 @@
         <el-input v-model="dataForm.icon" placeholder="属性图标"></el-input>
       </el-form-item>
       <el-form-item label="所属分类" prop="catelogId">
-        <category-cascader :catelogPath.sync="catelogPath"></category-cascader>
+        <category-cascader v-model:catelogPath="catelogPath"></category-cascader>
       </el-form-item>
       <el-form-item label="所属分组" prop="attrGroupId" v-if="type == 1">
         <el-select ref="groupSelect" v-model="dataForm.attrGroupId" placeholder="请选择">
@@ -82,11 +82,13 @@
         ></el-switch>
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer">
+    <template #footer>
+        <span class="dialog-footer">
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
     </span>
-  </el-dialog>
+      </template>
+    </el-dialog>
 </template>
 
 <script>

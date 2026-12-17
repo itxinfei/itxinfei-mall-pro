@@ -1,11 +1,10 @@
 /**
- * element-ui组件主题
- *
- * tips:
- *  1. 此处只包含element-ui组件主题
- *  2. 要达到整站主题修改效果, 请确保[import './element-[#17B3A3]/index.css']当前主题色与[/src/assets/scss/_variables.scss]文件中[$--color-primary]属性值一致
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-mall-pro
+ * 描述：主题色清单（数据保留；原 element-ui 主题 CSS 目录随 Vue2 一并移除，
+ *       Element Plus 主题走 src/theme/lib-bridge.css 的 --el-* 变量覆盖）
  */
-import './element-#17B3A3/index.css' // 当前主题色
 export default {
   list: [
     '#0BB2D4', // 青色

@@ -3,7 +3,7 @@
     title="上传文件"
     :close-on-click-modal="false"
     @close="closeHandle"
-    :visible.sync="visible">
+    v-model="visible">
     <el-upload
       drag
       :action="url"
@@ -14,7 +14,9 @@
       style="text-align: center;">
       <i class="el-icon-upload"></i>
       <div class="el-upload__text">将文件拖到此处，或<em>点击上传</em></div>
-      <div class="el-upload__tip" slot="tip">只支持jpg、png、gif格式的图片！</div>
+      <template #tip>
+        <div class="el-upload__tip">只支持jpg、png、gif格式的图片！</div>
+      </template>
     </el-upload>
   </el-dialog>
 </template>

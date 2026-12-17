@@ -2,9 +2,9 @@
   <el-dialog
     title="日志列表"
     :close-on-click-modal="false"
-    :visible.sync="visible"
+    v-model="visible"
     width="75%">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.id" placeholder="任务ID" clearable></el-input>
       </el-form-item>
@@ -49,9 +49,9 @@
         header-align="center"
         align="center"
         label="状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.status === 0" size="small">成功</el-tag>
-          <el-tag v-else @click.native="showErrorInfo(scope.row.logId)" size="small" type="danger" style="cursor: pointer;">失败</el-tag>
+          <el-tag v-else @click="showErrorInfo(scope.row.logId)" size="small" type="danger" style="cursor: pointer;">失败</el-tag>
         </template>
       </el-table-column>
       <el-table-column

@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item label="状态">
         <el-select style="width:120px;" v-model="dataForm.status" placeholder="请选择状态" clearable>
           <el-option label="新建" :value="0"></el-option>
@@ -42,7 +42,7 @@
       <el-table-column prop="phone" header-align="center" align="center" label="联系方式"></el-table-column>
       <el-table-column prop="priority" header-align="center" align="center" label="优先级"></el-table-column>
       <el-table-column prop="status" header-align="center" align="center" label="状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.status == 0">新建</el-tag>
           <el-tag type="info" v-if="scope.row.status == 1">已分配</el-tag>
           <el-tag type="warning" v-if="scope.row.status == 2">已领取</el-tag>
@@ -55,7 +55,7 @@
       <el-table-column prop="createTime" header-align="center" align="center" label="创建日期"></el-table-column>
       <el-table-column prop="updateTime" header-align="center" align="center" label="更新日期"></el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button
             type="text"
             size="small"
@@ -78,7 +78,7 @@
     ></el-pagination>
     <!-- 弹窗, 新增 / 修改 -->
     <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
-    <el-dialog title="分配采购人员" :visible.sync="caigoudialogVisible" width="30%">
+    <el-dialog title="分配采购人员" v-model="caigoudialogVisible" width="30%">
       <el-select v-model="userId" filterable placeholder="请选择">
         <el-option
           v-for="item in userList"
@@ -87,10 +87,12 @@
           :value="item.userId"
         ></el-option>
       </el-select>
-      <span slot="footer" class="dialog-footer">
+      <template #footer>
+        <span class="dialog-footer">
         <el-button @click="caigoudialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="assignUser">确 定</el-button>
       </span>
+      </template>
     </el-dialog>
   </div>
 </template>

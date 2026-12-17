@@ -5,7 +5,7 @@
     </el-col>
     <el-col :span="18">
       <div class="mod-config">
-        <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+        <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
           <el-form-item>
             <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
           </el-form-item>
@@ -46,7 +46,7 @@
             width="150"
             label="操作"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-button type="text" size="small" @click="relationHandle(scope.row.attrGroupId)">关联</el-button>
               <el-button
                 type="text"

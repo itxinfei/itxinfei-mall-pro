@@ -3,14 +3,14 @@
     <el-dialog
       :title="!dataForm.id ? '新增' : '修改'"
       :close-on-click-modal="false"
-      :visible.sync="visible"
+      v-model="visible"
       :append-to-body="true"
     >
       <el-form
         :model="dataForm"
         :rules="dataRule"
         ref="dataForm"
-        @keyup.enter.native="dataFormSubmit()"
+        @keyup.enter="dataFormSubmit()"
         label-width="120px"
       >
         <el-form-item label="spu_id" prop="skuId">
@@ -26,10 +26,12 @@
           <el-input v-model="dataForm.addOther" placeholder="是否参与其他优惠"></el-input>
         </el-form-item>
       </el-form>
-      <span slot="footer" class="dialog-footer">
+      <template #footer>
+        <span class="dialog-footer">
         <el-button @click="visible = false">取消</el-button>
         <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
       </span>
+      </template>
     </el-dialog>
   </div>
 </template>

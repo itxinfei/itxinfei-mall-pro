@@ -2,9 +2,9 @@
   <el-dialog
     title="云存储配置"
     :close-on-click-modal="false"
-    :visible.sync="visible">
-    <el-form :model="dataForm" :rules="dataRule" ref="dataForm" @keyup.enter.native="dataFormSubmit()" label-width="120px">
-      <el-form-item size="mini" label="存储类型">
+    v-model="visible">
+    <el-form :model="dataForm" :rules="dataRule" ref="dataForm" @keyup.enter="dataFormSubmit()" label-width="120px">
+      <el-form-item size="small" label="存储类型">
         <el-radio-group v-model="dataForm.type">
           <el-radio :label="1">七牛</el-radio>
           <el-radio :label="2">阿里云</el-radio>
@@ -12,7 +12,7 @@
         </el-radio-group>
       </el-form-item>
       <template v-if="dataForm.type === 1">
-        <el-form-item size="mini">
+        <el-form-item size="small">
           <a href="http://www.renren.io/open/qiniu.html" target="_blank">免费申请(七牛)10GB储存空间</a>
         </el-form-item>
         <el-form-item label="域名">
@@ -75,11 +75,13 @@
         </el-form-item>
       </template>
     </el-form>
-    <span slot="footer" class="dialog-footer">
+    <template #footer>
+        <span class="dialog-footer">
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
     </span>
-  </el-dialog>
+      </template>
+    </el-dialog>
 </template>
 
 <script>

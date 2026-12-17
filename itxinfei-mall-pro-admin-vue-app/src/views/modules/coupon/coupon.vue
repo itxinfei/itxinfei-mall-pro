@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -29,7 +29,7 @@
       <el-table-column type="selection" header-align="center" align="center" width="50"></el-table-column>
       <el-table-column prop="id" header-align="center" align="center" label="id"></el-table-column>
       <el-table-column prop="couponType" header-align="center" align="center" label="优惠卷类型">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.couponType==0">全场赠券</el-tag>
           <el-tag type="info" v-if="scope.row.couponType==1">会员赠券</el-tag>
           <el-tag type="success" v-if="scope.row.couponType==2">购物赠券</el-tag>
@@ -45,7 +45,7 @@
       <el-table-column prop="startTime" header-align="center" align="center" label="开始时间"></el-table-column>
       <el-table-column prop="endTime" header-align="center" align="center" label="结束时间"></el-table-column>
       <el-table-column prop="useType" header-align="center" align="center" label="使用类型">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.useType==0">全场通用</el-tag>
           <el-tag type="info" v-if="scope.row.useType==1">指定分类</el-tag>
           <el-tag type="success" v-if="scope.row.useType==2">指定商品</el-tag>
@@ -61,19 +61,19 @@
       </el-table-column>
       <el-table-column prop="code" header-align="center" align="center" label="优惠码"></el-table-column>
       <el-table-column prop="memberLevel" header-align="center" align="center" label="领取所需等级">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.memberLevel==0">不限等级</el-tag>
           <el-tag type="info" v-else>{{getLevel(scope.row.memberLevel)}}</el-tag>
         </template>
       </el-table-column>
       <el-table-column prop="publish" header-align="center" align="center" label="发布状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.publish==0">未发布</el-tag>
           <el-tag type="success" v-else>已发布</el-tag>
         </template>
       </el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
           <el-button type="text" size="small" @click="deleteHandle(scope.row.id)">删除</el-button>
         </template>

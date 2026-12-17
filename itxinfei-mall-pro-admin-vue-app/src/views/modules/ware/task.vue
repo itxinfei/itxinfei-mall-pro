@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -69,7 +69,7 @@
         header-align="center"
         align="center"
         label="付款方式">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.payment==1">在线付款</el-tag>
           <el-tag v-if="scope.row.payment==2">货到付款</el-tag>
         </template>
@@ -116,7 +116,7 @@
         align="center"
         width="150"
         label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
           <el-button type="text" size="small" @click="deleteHandle(scope.row.id)">删除</el-button>
         </template>

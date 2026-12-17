@@ -2,14 +2,14 @@
   <el-dialog
     :title="!dataForm.id ? '新增' : '修改'"
     :close-on-click-modal="false"
-    :visible.sync="visible"
+    v-model="visible"
     @closed="dialogClose"
   >
     <el-form
       :model="dataForm"
       :rules="dataRule"
       ref="dataForm"
-      @keyup.enter.native="dataFormSubmit()"
+      @keyup.enter="dataFormSubmit()"
       label-width="120px"
     >
       <el-form-item label="组名" prop="attrGroupName">
@@ -28,14 +28,16 @@
         <!-- <el-input v-model="dataForm.catelogId" placeholder="所属分类id"></el-input> @change="handleChange" -->
         <!-- <el-cascader filterable placeholder="试试搜索：手机" v-model="catelogPath" :options="categorys"  :props="props"></el-cascader> -->
         <!-- :catelogPath="catelogPath"自定义绑定的属性，可以给子组件传值 -->
-        <category-cascader :catelogPath.sync="catelogPath"></category-cascader>
+        <category-cascader v-model:catelogPath="catelogPath"></category-cascader>
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer">
+    <template #footer>
+        <span class="dialog-footer">
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
     </span>
-  </el-dialog>
+      </template>
+    </el-dialog>
 </template>
 
 <script>

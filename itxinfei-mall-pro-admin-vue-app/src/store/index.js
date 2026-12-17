@@ -1,23 +1,15 @@
-import Vue from 'vue'
-import Vuex from 'vuex'
-import cloneDeep from 'lodash/cloneDeep'
-import common from './modules/common'
-import user from './modules/user'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-mall-pro
+ * 描述：Pinia 入口（setup 风格），替代原 Vuex store；resetStore 语义保持不变
+ */
+import { createPinia } from 'pinia'
+import useCommonStore from './modules/common'
+import useUserStore from './modules/user'
 
-Vue.use(Vuex)
+export const pinia = createPinia()
 
-export default new Vuex.Store({
-  modules: {
-    common,
-    user
-  },
-  mutations: {
-    // 重置vuex本地储存状态
-    resetStore (state) {
-      Object.keys(state).forEach((key) => {
-        state[key] = cloneDeep(window.SITE_CONFIG['storeState'][key])
-      })
-    }
-  },
-  strict: process.env.NODE_ENV !== 'production'
-})
+export { useCommonStore, useUserStore }
+
+export default pinia

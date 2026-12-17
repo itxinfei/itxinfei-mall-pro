@@ -1,6 +1,12 @@
-import Vue from 'vue'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-mall-pro
+ * 描述：axios 封装；仅把 Vue.cookie.get 换成 js-cookie，其余拦截器语义不变
+ */
 import axios from 'axios'
 import router from '@/router'
+import Cookies from 'js-cookie'
 import qs from 'qs'
 import merge from 'lodash/merge'
 import { clearLoginInfo } from '@/utils'
@@ -17,7 +23,7 @@ const http = axios.create({
  * 请求拦截
  */
 http.interceptors.request.use(config => {
-  config.headers['token'] = Vue.cookie.get('token') // 请求头带上token
+  config.headers['token'] = Cookies.get('token') // 请求头带上token
   return config
 }, error => {
   return Promise.reject(error)

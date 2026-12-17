@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item label="仓库">
         <el-select style="width:120px;" v-model="dataForm.wareId" placeholder="请选择仓库" clearable>
           <el-option :label="w.name" :value="w.id" v-for="w in wareList" :key="w.id"></el-option>
@@ -30,10 +30,10 @@
             批量操作
             <i class="el-icon-arrow-down el-icon--right"></i>
           </el-button>
-          <el-dropdown-menu slot="dropdown">
+          <template #dropdown>
             <el-dropdown-item command="delete">批量删除</el-dropdown-item>
             <el-dropdown-item command="merge">合并整单</el-dropdown-item>
-          </el-dropdown-menu>
+          </template>
         </el-dropdown>
       </el-form-item>
     </el-form>
@@ -52,7 +52,7 @@
       <el-table-column prop="skuPrice" header-align="center" align="center" label="采购金额"></el-table-column>
       <el-table-column prop="wareId" header-align="center" align="center" label="仓库id"></el-table-column>
       <el-table-column prop="status" header-align="center" align="center" label="状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.status==0">新建</el-tag>
           <el-tag type="info" v-if="scope.row.status==1">已分配</el-tag>
           <el-tag type="wanring" v-if="scope.row.status==2">正在采购</el-tag>
@@ -61,7 +61,7 @@
         </template>
       </el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
           <el-button type="text" size="small" @click="deleteHandle(scope.row.id)">删除</el-button>
         </template>
@@ -78,7 +78,7 @@
     ></el-pagination>
     <!-- 弹窗, 新增 / 修改 -->
     <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
-    <el-dialog title="合并到整单" :visible.sync="mergedialogVisible">
+    <el-dialog title="合并到整单" v-model="mergedialogVisible">
       <!-- id  assignee_id  assignee_name  phone   priority status -->
       <el-select v-model="purchaseId" placeholder="请选择" clearable filterable>
         <el-option
@@ -93,10 +93,12 @@
           >{{ item.assigneeName }}：{{item.phone}}</span>
         </el-option>
       </el-select>
-      <span slot="footer" class="dialog-footer">
+      <template #footer>
+        <span class="dialog-footer">
         <el-button @click="mergedialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="mergeItem">确 定</el-button>
       </span>
+      </template>
     </el-dialog>
   </div>
 </template>

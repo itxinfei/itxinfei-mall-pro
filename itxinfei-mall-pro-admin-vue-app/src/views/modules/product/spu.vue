@@ -4,7 +4,7 @@
       <el-col :span="24">
         <el-form :inline="true" :model="dataForm">
           <el-form-item label="分类">
-            <category-cascader :catelogPath.sync="catelogPath"></category-cascader>
+            <category-cascader v-model:catelogPath="catelogPath"></category-cascader>
           </el-form-item>
           <el-form-item label="品牌">
             <brand-select style="width:160px"></brand-select>
@@ -83,11 +83,11 @@ export default {
   beforeMount() {}, //生命周期 - 挂载之前
   beforeUpdate() {}, //生命周期 - 更新之前
   updated() {}, //生命周期 - 更新之后
-  beforeDestroy() {
+  beforeUnmount() {
      PubSub.unsubscribe(this.catPathSub); 
      PubSub.unsubscribe(this.brandIdSub); 
   }, //生命周期 - 销毁之前
-  destroyed() {}, //生命周期 - 销毁完成
+  unmounted() {}, //生命周期 - 销毁完成
   activated() {} //如果页面有keep-alive缓存功能，这个函数会触发
 };
 </script>

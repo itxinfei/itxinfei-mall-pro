@@ -13,9 +13,9 @@
       :on-exceed="handleExceed"
       :show-file-list="showFile"
     >
-      <i class="el-icon-plus"></i>
+      <el-icon><Plus /></el-icon>
     </el-upload>
-    <el-dialog :visible.sync="dialogVisible">
+    <el-dialog v-model="dialogVisible">
       <img width="100%" :src="dialogImageUrl" alt />
     </el-dialog>
   </div>
@@ -23,11 +23,12 @@
 <script>
 import { policy } from "./policy";
 import { getUUID } from '@/utils'
+import { Plus } from '@element-plus/icons-vue'
 export default {
   name: "multiUpload",
   props: {
-    //图片属性数组
-    value: Array,
+    //图片属性数组（Vue3 v-model → modelValue）
+    modelValue: Array,
     //最大上传图片数量
     maxCount: {
       type: Number,
@@ -54,6 +55,9 @@ export default {
         host: "",
         uuid: ""
       },
+      // Vue2 版往 computed fileList 里 push，Vue3 computed 只读；
+      // 迁移为本地缓存数组，语义不变（新增文件 → emit 出去，父更新 modelValue → 缓存重算）
+      fileListCache: [],
       dialogVisible: false,
       dialogImageUrl: null
     };
@@ -61,23 +65,30 @@ export default {
   computed: {
     fileList() {
       let fileList = [];
-      for (let i = 0; i < this.value.length; i++) {
-        fileList.push({ url: this.value[i] });
+      for (let i = 0; i < (this.modelValue || []).length; i++) {
+        fileList.push({ url: this.modelValue[i] });
       }
-
       return fileList;
     }
   },
-  mounted() {},
+  watch: {
+    modelValue: {
+      immediate: true,
+      handler(val) {
+        this.fileListCache = (val || []).map(url => ({ url }))
+      }
+    }
+  },
   methods: {
     emitInput(fileList) {
       let value = [];
       for (let i = 0; i < fileList.length; i++) {
         value.push(fileList[i].url);
       }
-      this.$emit("input", value);
+      this.$emit("update:modelValue", value);
     },
     handleRemove(file, fileList) {
+      this.fileListCache = fileList;
       this.emitInput(fileList);
     },
     handlePreview(file) {
@@ -105,12 +116,12 @@ export default {
       });
     },
     handleUploadSuccess(res, file) {
-      this.fileList.push({
+      this.fileListCache.push({
         name: file.name,
         // url: this.dataObj.host + "/" + this.dataObj.dir + "/" + file.name； 替换${filename}为真正的文件名
         url: this.dataObj.host + "/" + this.dataObj.key.replace("${filename}",file.name)
       });
-      this.emitInput(this.fileList);
+      this.emitInput(this.fileListCache);
     },
     handleExceed(files, fileList) {
       this.$message({
@@ -124,5 +135,3 @@ export default {
 </script>
 <style>
 </style>
-
-

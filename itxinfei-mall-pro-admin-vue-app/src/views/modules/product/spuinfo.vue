@@ -15,7 +15,7 @@
       <el-table-column prop="brandId" header-align="center" align="center" label="品牌"></el-table-column>
       <el-table-column prop="weight" header-align="center" align="center" label="重量"></el-table-column>
       <el-table-column prop="publishStatus" header-align="center" align="center" label="上架状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag v-if="scope.row.publishStatus == 0">新建</el-tag>
           <el-tag v-if="scope.row.publishStatus == 1">已上架</el-tag>
           <el-tag v-if="scope.row.publishStatus == 2">已下架</el-tag>
@@ -24,7 +24,7 @@
       <el-table-column prop="createTime" header-align="center" align="center" label="创建时间"></el-table-column>
       <el-table-column prop="updateTime" header-align="center" align="center" label="修改时间"></el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button
             v-if="scope.row.publishStatus == 0"
             type="text"
@@ -148,7 +148,7 @@ export default {
       this.getDataList();
     });
   },
-  beforeDestroy() {
+  beforeUnmount() {
     PubSub.unsubscribe(this.dataSub);
   }
 };

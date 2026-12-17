@@ -9,12 +9,12 @@
       @tab-remove="removeTabHandle">
       <el-dropdown class="site-tabs__tools" :show-timeout="0">
         <i class="el-icon-arrow-down el-icon--right"></i>
-        <el-dropdown-menu slot="dropdown">
-          <el-dropdown-item @click.native="tabsCloseCurrentHandle">关闭当前标签页</el-dropdown-item>
-          <el-dropdown-item @click.native="tabsCloseOtherHandle">关闭其它标签页</el-dropdown-item>
-          <el-dropdown-item @click.native="tabsCloseAllHandle">关闭全部标签页</el-dropdown-item>
-          <el-dropdown-item @click.native="refresh()">刷新当前标签页</el-dropdown-item>
-        </el-dropdown-menu>
+        <template #dropdown>
+          <el-dropdown-item @click="tabsCloseCurrentHandle">关闭当前标签页</el-dropdown-item>
+          <el-dropdown-item @click="tabsCloseOtherHandle">关闭其它标签页</el-dropdown-item>
+          <el-dropdown-item @click="tabsCloseAllHandle">关闭全部标签页</el-dropdown-item>
+          <el-dropdown-item @click="refresh()">刷新当前标签页</el-dropdown-item>
+        </template>
       </el-dropdown>
       <el-tab-pane
         v-for="item in mainTabs"
@@ -44,6 +44,7 @@
 
 <script>
   import { isURL } from '@/utils/validate'
+  import { useCommonStore } from '@/store'
   export default {
     inject: ['refresh'],
     data () {
@@ -52,19 +53,19 @@
     },
     computed: {
       documentClientHeight: {
-        get () { return this.$store.state.common.documentClientHeight }
+        get () { return useCommonStore().documentClientHeight }
       },
       menuActiveName: {
-        get () { return this.$store.state.common.menuActiveName },
-        set (val) { this.$store.commit('common/updateMenuActiveName', val) }
+        get () { return useCommonStore().menuActiveName },
+        set (val) { useCommonStore().updateMenuActiveName(val) }
       },
       mainTabs: {
-        get () { return this.$store.state.common.mainTabs },
-        set (val) { this.$store.commit('common/updateMainTabs', val) }
+        get () { return useCommonStore().mainTabs },
+        set (val) { useCommonStore().updateMainTabs(val) }
       },
       mainTabsActiveName: {
-        get () { return this.$store.state.common.mainTabsActiveName },
-        set (val) { this.$store.commit('common/updateMainTabsActiveName', val) }
+        get () { return useCommonStore().mainTabsActiveName },
+        set (val) { useCommonStore().updateMainTabsActiveName(val) }
       },
       siteContentViewHeight () {
         var height = this.documentClientHeight - 50 - 30 - 2

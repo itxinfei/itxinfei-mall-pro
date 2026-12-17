@@ -1,9 +1,9 @@
 <template>
   <div>
-    <el-dialog :close-on-click-modal="false" :visible.sync="visible" @closed="dialogClose">
-      <el-dialog width="40%" title="选择属性" :visible.sync="innerVisible" append-to-body>
+    <el-dialog :close-on-click-modal="false" v-model="visible" @closed="dialogClose">
+      <el-dialog width="40%" title="选择属性" v-model="innerVisible" append-to-body>
         <div>
-          <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+          <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
             <el-form-item>
               <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
             </el-form-item>
@@ -34,10 +34,12 @@
             layout="total, sizes, prev, pager, next, jumper"
           ></el-pagination>
         </div>
-        <div slot="footer" class="dialog-footer">
-          <el-button @click="innerVisible = false">取 消</el-button>
-          <el-button type="primary" @click="submitAddRealtion">确认新增</el-button>
-        </div>
+        <template #footer>
+          <span class="dialog-footer">
+            <el-button @click="innerVisible = false">取 消</el-button>
+            <el-button type="primary" @click="submitAddRealtion">确认新增</el-button>
+          </span>
+        </template>
       </el-dialog>
       <el-row>
         <el-col :span="24">
@@ -58,20 +60,20 @@
             <el-table-column prop="attrId" label="#"></el-table-column>
             <el-table-column prop="attrName" label="属性名"></el-table-column>
             <el-table-column prop="valueSelect" label="可选值">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-tooltip placement="top">
-                  <div slot="content">
+                  <template #content>
                     <span v-for="(i,index) in scope.row.valueSelect.split(';')" :key="index">
                       {{i}}
                       <br />
                     </span>
-                  </div>
+                  </template>
                   <el-tag>{{scope.row.valueSelect.split(";")[0]+" ..."}}</el-tag>
                 </el-tooltip>
               </template>
             </el-table-column>
             <el-table-column fixed="right" header-align="center" align="center" label="操作">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-button type="text" size="small" @click="relationRemove(scope.row.attrId)">移除</el-button>
               </template>
             </el-table-column>

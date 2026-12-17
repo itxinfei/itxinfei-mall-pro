@@ -1,27 +1,41 @@
 /**
- * 字体图标, 统一使用SVG Sprite矢量图标(http://www.iconfont.cn/）
- *
- * 使用:
- *  1. 在阿里矢量图标站创建一个项目, 并添加图标(这一步非必须, 创建方便项目图标管理)
- *  2-1. 添加icon, 选中新增的icon图标, 复制代码 -> 下载 -> SVG下载 -> 粘贴代码(重命名)
- *  2-2. 添加icons, 下载图标库对应[iconfont.js]文件, 替换项目[./iconfont.js]文件
- *  3. 组件模版中使用 [<icon-svg name="canyin"></icon-svg>]
- *
- * 注意:
- *  1. 通过2-2 添加icons, getNameList方法无法返回对应数据
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-mall-pro
+ * 描述：字体图标（SVG Sprite）；原 webpack require.context 迁移为 import.meta.glob
  */
-import Vue from 'vue'
 import IconSvg from '@/components/icon-svg'
-import './iconfont.js'
 
-Vue.component('IconSvg', IconSvg)
-
-const svgFiles = require.context('./svg', true, /\.svg$/)
-const iconList = svgFiles.keys().map(item => svgFiles(item))
+const svgModules = import.meta.glob('./svg/*.svg', { query: '?raw', import: 'default', eager: true })
+const iconList = Object.values(svgModules)
 
 export default {
   // 获取图标icon-(*).svg名称列表, 例如[shouye, xitong, zhedie, ...]
   getNameList () {
-    return iconList.map(item => item.default.id.replace('icon-', ''))
+    return iconList.map(item => item.default ? item.default.id.replace('icon-', '') : String(item).replace('icon-', ''))
   }
 }
+
+// 注入 sprite：vue3 模板里直接 <use xlink:href="#icon-xxx">，组件保持原名注册
+export function installIconSvg (app) {
+  app.component('IconSvg', IconSvg)
+}
+
+// 把 raw svg 改写成 <symbol> 注入隐藏容器（替代 svg-sprite-loader）
+// 图标组件仍以 <use xlink:href="#icon-xxx"> 引用，渲染路径不变
+function injectSvgSprite () {
+  const holder = document.createElement('div')
+  holder.style.display = 'none'
+  holder.setAttribute('aria-hidden', 'true')
+  holder.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' +
+    iconList.map((svgText) => {
+      const text = typeof svgText === 'string' ? svgText : (svgText.default || '')
+      const idMatch = text.match(/id="(icon-[^"]+)"/)
+      if (!idMatch) return ''
+      // <svg ...id="icon-x">content</svg> → <symbol id="icon-x">content</symbol>
+      return text.replace(/^<svg[^>]*>/, '<symbol id="' + idMatch[1] + '">').replace(/<\/svg>\s*$/, '</symbol>')
+    }).join('') +
+    '</svg>'
+  document.body.appendChild(holder)
+}
+injectSvgSprite()

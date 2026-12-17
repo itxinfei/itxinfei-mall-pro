@@ -1,25 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
   <title>人人快速开发平台</title>
-  <% if (process.env.NODE_ENV === 'production') { %>
-    <!-- 生产环境 -->
-    <script>document.write('<script src="./config/index.js?t=' + new Date().getTime() + '"><\/script>');</script>
-  <% }else { %>
-    <!-- 开发环境 -->
-    <link rel="shortcut icon" type="image/x-icon" href="./static/img/favicon.ico">
-    <script src="./static/config/index.js"></script>
-    <script src="./static/plugins/mock-1.0.0-beta3/mock-min.js"></script>
-    <script src="./static/plugins/echarts-3.8.5/echarts.common.min.js"></script>
-    <script src="./static/plugins/ueditor-1.4.3.3/ueditor.config.js"></script>
-    <script src="./static/plugins/ueditor-1.4.3.3/ueditor.all.min.js"></script>
-    <script src="./static/plugins/ueditor-1.4.3.3/lang/zh-cn/zh-cn.js"></script>
-  <% } %>
+  <!-- 运行配置（static/config/index.js 提供 window.SITE_CONFIG，随 public/ 原样发布） -->
+  <script src="/static/config/index.js"></script>
+  <!-- 插件（仅开发态加载，mock + echarts 全局变量，生产由 static/config/init.js 接管） -->
+  <!-- mock-1.0.0-beta3/mock-min.js 与 echarts-3.8.5 为旧 webpack 时代的 CDN 插件，
+       Vite 构建后不再由本页注入；保留目录值，mock 改由 src/mock 通过 npm mockjs 接管，
+       echarts 改由 views/demo/echarts.vue 内 npm echarts 引用 -->
 </head>
 <body>
   <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>

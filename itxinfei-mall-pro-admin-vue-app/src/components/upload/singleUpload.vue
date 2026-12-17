@@ -11,9 +11,11 @@
       :on-success="handleUploadSuccess"
       :on-preview="handlePreview">
       <el-button size="small" type="primary">点击上传</el-button>
-      <div slot="tip" class="el-upload__tip">只能上传jpg/png文件，且不超过10MB</div>
+      <template #tip>
+        <div class="el-upload__tip">只能上传jpg/png文件，且不超过10MB</div>
+      </template>
     </el-upload>
-    <el-dialog :visible.sync="dialogVisible">
+    <el-dialog v-model="dialogVisible">
       <img width="100%" :src="fileList[0].url" alt="">
     </el-dialog>
   </div>
@@ -25,11 +27,11 @@
   export default {
     name: 'singleUpload',
     props: {
-      value: String
+      modelValue: String
     },
     computed: {
       imageUrl() {
-        return this.value;
+        return this.modelValue;
       },
       imageName() {
         if (this.value != null && this.value !== '') {
@@ -68,7 +70,7 @@
     },
     methods: {
       emitInput(val) {
-        this.$emit('input', val)
+        this.$emit('update:modelValue', val)
       },
       handleRemove(file, fileList) {
         this.emitInput('');

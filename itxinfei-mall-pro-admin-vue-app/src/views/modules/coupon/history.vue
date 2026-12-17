@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -21,7 +21,7 @@
       <el-table-column prop="memberId" header-align="center" align="center" label="会员id"></el-table-column>
       <el-table-column prop="memberNickName" header-align="center" align="center" label="会员名字"></el-table-column>
       <el-table-column prop="getType" header-align="center" align="center" label="获取方式">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag type="primary" v-if="scope.row.getType==0">后台赠送</el-tag>
           <el-tag type="success" v-else>主动领取</el-tag>
         </template>
@@ -33,7 +33,7 @@
         align="center"
         label="使用状态"
       >
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-tag type="primary" v-if="scope.row.useType==0">未使用</el-tag>
           <el-tag type="success" v-if="scope.row.useType==1">已使用</el-tag>
           <el-tag type="warning" v-if="scope.row.useType==2">已过期</el-tag>

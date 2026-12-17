@@ -5,7 +5,7 @@
     </el-col>
     <el-col :span="18">
       <div class="mod-config">
-        <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+        <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
           <el-form-item>
             <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
           </el-form-item>
@@ -42,30 +42,30 @@
             align="center"
             label="可检索"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <i class="el-icon-success" v-if="scope.row.searchType==1"></i>
               <i class="el-icon-error" v-else></i>
             </template>
           </el-table-column>
           <el-table-column prop="valueType" header-align="center" align="center" label="值类型">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-tag type="success" v-if="scope.row.valueType==0">单选</el-tag>
               <el-tag v-else>多选</el-tag>
             </template>
           </el-table-column>
           <el-table-column prop="icon" header-align="center" align="center" label="图标"></el-table-column>
           <el-table-column prop="valueSelect" header-align="center" align="center" label="可选值">
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-tooltip placement="top">
-                <div slot="content">
+                <template #content>
                   <span v-for="(i,index) in scope.row.valueSelect.split(';')" :key="index">{{i}}<br/></span>
-                </div>
+                </template>
                 <el-tag>{{scope.row.valueSelect.split(";")[0]+" ..."}}</el-tag>
               </el-tooltip>
             </template>
           </el-table-column>
           <el-table-column prop="enable" header-align="center" align="center" label="启用">
-            <template slot-scope="scope">
+            <template #default="scope">
               <i class="el-icon-success" v-if="scope.row.enable==1"></i>
               <i class="el-icon-error" v-else></i>
             </template>
@@ -79,7 +79,7 @@
             label="所属分组"
           ></el-table-column>
           <el-table-column v-if="attrtype == 1" prop="showDesc" header-align="center" align="center" label="快速展示">
-            <template slot-scope="scope">
+            <template #default="scope">
               <i class="el-icon-success" v-if="scope.row.showDesc==1"></i>
               <i class="el-icon-error" v-else></i>
             </template>
@@ -91,7 +91,7 @@
             width="150"
             label="操作"
           >
-            <template slot-scope="scope">
+            <template #default="scope">
               <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.attrId)">修改</el-button>
               <el-button type="text" size="small" @click="deleteHandle(scope.row.attrId)">删除</el-button>
             </template>

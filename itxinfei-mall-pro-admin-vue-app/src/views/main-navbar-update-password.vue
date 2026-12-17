@@ -1,9 +1,9 @@
 <template>
   <el-dialog
     title="修改密码"
-    :visible.sync="visible"
+    v-model="visible"
     :append-to-body="true">
-    <el-form :model="dataForm" :rules="dataRule" ref="dataForm" @keyup.enter.native="dataFormSubmit()" label-width="120px">
+    <el-form :model="dataForm" :rules="dataRule" ref="dataForm" @keyup.enter="dataFormSubmit()" label-width="120px">
       <el-form-item label="账号">
         <span>{{ userName }}</span>
       </el-form-item>
@@ -17,15 +17,19 @@
         <el-input type="password" v-model="dataForm.confirmPassword"></el-input>
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer">
+    <template #footer>
+        <span class="dialog-footer">
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
     </span>
-  </el-dialog>
+      </template>
+    </el-dialog>
 </template>
 
 <script>
   import { clearLoginInfo } from '@/utils'
+  import { useCommonStore } from '@/store'
+  import { useUserStore } from '@/store'
   export default {
     data () {
       var validateConfirmPassword = (rule, value, callback) => {
@@ -58,11 +62,11 @@
     },
     computed: {
       userName: {
-        get () { return this.$store.state.user.name }
+        get () { return useUserStore().name }
       },
       mainTabs: {
-        get () { return this.$store.state.common.mainTabs },
-        set (val) { this.$store.commit('common/updateMainTabs', val) }
+        get () { return useCommonStore().mainTabs },
+        set (val) { useCommonStore().updateMainTabs(val) }
       }
     },
     methods: {

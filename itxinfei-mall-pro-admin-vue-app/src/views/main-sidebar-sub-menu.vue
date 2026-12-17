@@ -3,7 +3,7 @@
     v-if="menu.list && menu.list.length >= 1"
     :index="menu.menuId + ''"
     :popper-class="'site-sidebar--' + sidebarLayoutSkin + '-popper'">
-    <template slot="title">
+    <template #title>
       <icon-svg :name="menu.icon || ''" class="site-sidebar__menu-icon"></icon-svg>
       <span>{{ menu.name }}</span>
     </template>
@@ -22,6 +22,7 @@
 
 <script>
   import SubMenu from './main-sidebar-sub-menu'
+  import { useCommonStore } from '@/store'
   export default {
     name: 'sub-menu',
     props: {
@@ -39,7 +40,7 @@
     },
     computed: {
       sidebarLayoutSkin: {
-        get () { return this.$store.state.common.sidebarLayoutSkin }
+        get () { return useCommonStore().sidebarLayoutSkin }
       }
     },
     methods: {

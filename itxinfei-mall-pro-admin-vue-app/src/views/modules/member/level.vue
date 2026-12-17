@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -31,7 +31,7 @@
       <el-table-column prop="name" header-align="center" align="center" label="等级名称"></el-table-column>
       <el-table-column prop="growthPoint" header-align="center" align="center" label="所需成长值"></el-table-column>
       <el-table-column prop="defaultStatus" header-align="center" align="center" label="默认等级">
-        <template slot-scope="scope">
+        <template #default="scope">
           <i class="el-icon-success" v-if="scope.row.defaultStatus==1"></i>
           <i class="el-icon-error" v-else></i>
         </template>
@@ -50,7 +50,7 @@
           align="center"
           label="免邮特权"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <i class="el-icon-success" v-if="scope.row.priviledgeFreeFreight==1"></i>
             <i class="el-icon-error" v-else></i>
           </template>
@@ -61,7 +61,7 @@
           align="center"
           label="会员价格特权"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <i class="el-icon-success" v-if="scope.row.priviledgeMemberPrice==1"></i>
             <i class="el-icon-error" v-else></i>
           </template>
@@ -72,7 +72,7 @@
           align="center"
           label="生日特权"
         >
-          <template slot-scope="scope">
+          <template #default="scope">
             <i class="el-icon-success" v-if="scope.row.priviledgeBirthday==1"></i>
             <i class="el-icon-error" v-else></i>
           </template>
@@ -80,7 +80,7 @@
       </el-table-column>
       <el-table-column prop="note" header-align="center" align="center" label="备注"></el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
           <el-button type="text" size="small" @click="deleteHandle(scope.row.id)">删除</el-button>
         </template>

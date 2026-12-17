@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -34,7 +34,7 @@
       <el-table-column prop="integration" header-align="center" align="center" label="积分"></el-table-column>
       <el-table-column prop="growth" header-align="center" align="center" label="成长值"></el-table-column>
       <el-table-column prop="status" header-align="center" align="center" label="启用状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-switch
             v-model="scope.row.status" 
             active-color="#13ce66"
@@ -46,7 +46,7 @@
       </el-table-column>
       <el-table-column prop="createTime" header-align="center" align="center" label="注册时间"></el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small">送券</el-button>
           <el-button type="text" size="small">查订单</el-button>
         </template>

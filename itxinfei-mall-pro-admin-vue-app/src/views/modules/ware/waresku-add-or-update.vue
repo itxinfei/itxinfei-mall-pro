@@ -2,13 +2,13 @@
   <el-dialog
     :title="!dataForm.id ? '新增' : '修改'"
     :close-on-click-modal="false"
-    :visible.sync="visible"
+    v-model="visible"
   >
     <el-form
       :model="dataForm"
       :rules="dataRule"
       ref="dataForm"
-      @keyup.enter.native="dataFormSubmit()"
+      @keyup.enter="dataFormSubmit()"
       label-width="120px"
     >
       <el-form-item label="sku_id" prop="skuId">
@@ -29,11 +29,13 @@
         <el-input v-model="dataForm.stockLocked" placeholder="锁定库存"></el-input>
       </el-form-item>
     </el-form>
-    <span slot="footer" class="dialog-footer">
+    <template #footer>
+        <span class="dialog-footer">
       <el-button @click="visible = false">取消</el-button>
       <el-button type="primary" @click="dataFormSubmit()">确定</el-button>
     </span>
-  </el-dialog>
+      </template>
+    </el-dialog>
 </template>
 
 <script>

@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -30,7 +30,7 @@
       <el-table-column prop="brandId" header-align="center" align="center" label="品牌id"></el-table-column>
       <el-table-column prop="name" header-align="center" align="center" label="品牌名"></el-table-column>
       <el-table-column prop="logo" header-align="center" align="center" label="品牌logo地址">
-        <template slot-scope="scope">
+        <template #default="scope">
           <!-- <el-image
               style="width: 100px; height: 80px"
               :src="scope.row.logo"
@@ -40,7 +40,7 @@
       </el-table-column>
       <el-table-column prop="descript" header-align="center" align="center" label="介绍"></el-table-column>
       <el-table-column prop="showStatus" header-align="center" align="center" label="显示状态">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-switch
             v-model="scope.row.showStatus"
             active-color="#13ce66"
@@ -54,7 +54,7 @@
       <el-table-column prop="firstLetter" header-align="center" align="center" label="检索首字母"></el-table-column>
       <el-table-column prop="sort" header-align="center" align="center" label="排序"></el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="250" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small" @click="updateCatelogHandle(scope.row.brandId)">关联分类</el-button>
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.brandId)">修改</el-button>
           <el-button type="text" size="small" @click="deleteHandle(scope.row.brandId)">删除</el-button>
@@ -73,21 +73,23 @@
     <!-- 弹窗, 新增 / 修改 -->
     <add-or-update v-if="addOrUpdateVisible" ref="addOrUpdate" @refreshDataList="getDataList"></add-or-update>
 
-    <el-dialog title="关联分类" :visible.sync="cateRelationDialogVisible" width="30%">
+    <el-dialog title="关联分类" v-model="cateRelationDialogVisible" width="30%">
       <el-popover placement="right-end" v-model="popCatelogSelectVisible">
-        <category-cascader :catelogPath.sync="catelogPath"></category-cascader>
+        <category-cascader v-model:catelogPath="catelogPath"></category-cascader>
         <div style="text-align: right; margin: 0">
-          <el-button size="mini" type="text" @click="popCatelogSelectVisible = false">取消</el-button>
-          <el-button type="primary" size="mini" @click="addCatelogSelect">确定</el-button>
+          <el-button size="small" type="text" @click="popCatelogSelectVisible = false">取消</el-button>
+          <el-button type="primary" size="small" @click="addCatelogSelect">确定</el-button>
         </div>
-        <el-button slot="reference">新增关联</el-button>
+        <template #reference>
+          <el-button>新增关联</el-button>
+        </template>
       </el-popover>
       <el-table :data="cateRelationTableData" style="width: 100%">
         <el-table-column prop="id" label="#"></el-table-column>
         <el-table-column prop="brandName" label="品牌名"></el-table-column>
         <el-table-column prop="catelogName" label="分类名"></el-table-column>
         <el-table-column fixed="right" header-align="center" align="center" label="操作">
-          <template slot-scope="scope">
+          <template #default="scope">
             <el-button
               type="text"
               size="small"
@@ -96,10 +98,12 @@
           </template>
         </el-table-column>
       </el-table>
-      <span slot="footer" class="dialog-footer">
+      <template #footer>
+        <span class="dialog-footer">
         <el-button @click="cateRelationDialogVisible = false">取 消</el-button>
         <el-button type="primary" @click="cateRelationDialogVisible = false">确 定</el-button>
       </span>
+      </template>
     </el-dialog>
   </div>
 </template>

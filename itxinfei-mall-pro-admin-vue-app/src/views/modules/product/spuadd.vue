@@ -45,7 +45,7 @@
                 :min="0"
                 controls-position="right"
               >
-                <template slot="prepend">成长值</template>
+                <template #prepend>成长值</template>
               </el-input-number>
             </el-form-item>
             <el-form-item label="商品介绍" prop="decript">
@@ -114,8 +114,9 @@
       <el-col :span="24" v-show="step==2">
         <el-card class="box-card" style="width:80%;margin:20px auto">
           <el-card class="box-card">
-            <div slot="header" class="clearfix">
-              <span>选择销售属性</span>
+            <template #header>
+              <div class="clearfix">
+                <span>选择销售属性</span>
               <el-form ref="saleform" :model="spu">
                 <el-form-item
                   :label="attr.attrName"
@@ -138,16 +139,16 @@
                       <el-button
                         v-show="!inputVisible[aidx].view"
                         class="button-new-tag"
-                        size="mini"
+                        size="small"
                         @click="showInput(aidx)"
                       >+自定义</el-button>
                       <el-input
                         v-show="inputVisible[aidx].view"
                         v-model="inputValue[aidx].val"
                         :ref="'saveTagInput'+aidx"
-                        size="mini"
+                        size="small"
                         style="width:150px"
-                        @keyup.enter.native="handleInputConfirm(aidx)"
+                        @keyup.enter="handleInputConfirm(aidx)"
                         @blur="handleInputConfirm(aidx)"
                       ></el-input>
                     </div>
@@ -169,33 +170,33 @@
                 v-for="(item,index) in dataResp.tableAttrColumn"
                 :key="item.attrId"
               >
-                <template slot-scope="scope">
+                <template #default="scope">
                   <span style="margin-left: 10px">{{ scope.row.attr[index].attrValue }}</span>
                 </template>
               </el-table-column>
             </el-table-column>
             <el-table-column label="商品名称" prop="skuName">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-input v-model="scope.row.skuName"></el-input>
               </template>
             </el-table-column>
             <el-table-column label="标题" prop="skuTitle">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-input v-model="scope.row.skuTitle"></el-input>
               </template>
             </el-table-column>
             <el-table-column label="副标题" prop="skuSubtitle">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-input v-model="scope.row.skuSubtitle"></el-input>
               </template>
             </el-table-column>
             <el-table-column label="价格" prop="price">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-input v-model="scope.row.price"></el-input>
               </template>
             </el-table-column>
             <el-table-column type="expand">
-              <template slot-scope="scope">
+              <template #default="scope">
                 <el-row>
                   <el-col :span="24">
                     <label style="display:block;float:left">选择图集 或</label>
@@ -795,11 +796,11 @@ export default {
   beforeMount() {}, //生命周期 - 挂载之前
   beforeUpdate() {}, //生命周期 - 更新之前
   updated() {}, //生命周期 - 更新之后
-  beforeDestroy() {
+  beforeUnmount() {
     PubSub.unsubscribe(this.catPathSub);
     PubSub.unsubscribe(this.brandIdSub);
   }, //生命周期 - 销毁之前
-  destroyed() {}, //生命周期 - 销毁完成
+  unmounted() {}, //生命周期 - 销毁完成
   activated() {} //如果页面有keep-alive缓存功能，这个函数会触发
 };
 </script>

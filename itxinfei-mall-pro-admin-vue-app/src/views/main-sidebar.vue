@@ -8,20 +8,20 @@
         class="site-sidebar__menu">
         <el-menu-item index="home" @click="$router.push({ name: 'home' })">
           <icon-svg name="shouye" class="site-sidebar__menu-icon"></icon-svg>
-          <span slot="title">首页</span>
+          <template #title>首页</template>
         </el-menu-item>
         <el-submenu index="demo">
-          <template slot="title">
+          <template #title>
             <icon-svg name="shoucang" class="site-sidebar__menu-icon"></icon-svg>
             <span>demo</span>
           </template>
           <el-menu-item index="demo-echarts" @click="$router.push({ name: 'demo-echarts' })">
             <icon-svg name="tubiao" class="site-sidebar__menu-icon"></icon-svg>
-            <span slot="title">echarts</span>
+            <template #title>echarts</template>
           </el-menu-item>
           <el-menu-item index="demo-ueditor" @click="$router.push({ name: 'demo-ueditor' })">
             <icon-svg name="editor" class="site-sidebar__menu-icon"></icon-svg>
-            <span slot="title">ueditor</span>
+            <template #title>ueditor</template>
           </el-menu-item>
         </el-submenu>
         <sub-menu
@@ -38,6 +38,7 @@
 <script>
   import SubMenu from './main-sidebar-sub-menu'
   import { isURL } from '@/utils/validate'
+  import { useCommonStore } from '@/store'
   export default {
     data () {
       return {
@@ -49,26 +50,26 @@
     },
     computed: {
       sidebarLayoutSkin: {
-        get () { return this.$store.state.common.sidebarLayoutSkin }
+        get () { return useCommonStore().sidebarLayoutSkin }
       },
       sidebarFold: {
-        get () { return this.$store.state.common.sidebarFold }
+        get () { return useCommonStore().sidebarFold }
       },
       menuList: {
-        get () { return this.$store.state.common.menuList },
-        set (val) { this.$store.commit('common/updateMenuList', val) }
+        get () { return useCommonStore().menuList },
+        set (val) { useCommonStore().updateMenuList(val) }
       },
       menuActiveName: {
-        get () { return this.$store.state.common.menuActiveName },
-        set (val) { this.$store.commit('common/updateMenuActiveName', val) }
+        get () { return useCommonStore().menuActiveName },
+        set (val) { useCommonStore().updateMenuActiveName(val) }
       },
       mainTabs: {
-        get () { return this.$store.state.common.mainTabs },
-        set (val) { this.$store.commit('common/updateMainTabs', val) }
+        get () { return useCommonStore().mainTabs },
+        set (val) { useCommonStore().updateMainTabs(val) }
       },
       mainTabsActiveName: {
-        get () { return this.$store.state.common.mainTabsActiveName },
-        set (val) { this.$store.commit('common/updateMainTabsActiveName', val) }
+        get () { return useCommonStore().mainTabsActiveName },
+        set (val) { useCommonStore().updateMainTabsActiveName(val) }
       }
     },
     watch: {

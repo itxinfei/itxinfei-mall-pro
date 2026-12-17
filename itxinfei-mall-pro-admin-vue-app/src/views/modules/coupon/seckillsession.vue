@@ -1,6 +1,6 @@
 <template>
   <div class="mod-config">
-    <el-form :inline="true" :model="dataForm" @keyup.enter.native="getDataList()">
+    <el-form :inline="true" :model="dataForm" @keyup.enter="getDataList()">
       <el-form-item>
         <el-input v-model="dataForm.key" placeholder="参数名" clearable></el-input>
       </el-form-item>
@@ -34,7 +34,7 @@
       <el-table-column prop="status" header-align="center" align="center" label="启用状态"></el-table-column>
       <el-table-column prop="createTime" header-align="center" align="center" label="创建时间"></el-table-column>
       <el-table-column fixed="right" header-align="center" align="center" width="150" label="操作">
-        <template slot-scope="scope">
+        <template #default="scope">
           <el-button type="text" size="small" @click="relationProduct(scope.row.id)">关联商品</el-button>
           <br/>
           <el-button type="text" size="small" @click="addOrUpdateHandle(scope.row.id)">修改</el-button>
@@ -57,7 +57,7 @@
       <el-dialog
         append-to-body
         :close-on-click-modal="false"
-        :visible.sync="visible"
+        v-model="visible"
         title="关联秒杀商品"
         width="60%"
       >

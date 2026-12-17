@@ -4,9 +4,9 @@
       title="提示："
       type="warning"
       :closable="false">
-      <div slot-scope="description">
+      <template #description>
         <p class="el-alert__description">1. 此Demo只提供ECharts官方使用文档，入门部署和体验功能。具体使用请参考：http://echarts.baidu.com/index.html</p>
-      </div>
+      </template>
     </el-alert>
 
     <el-row :gutter="20">
@@ -35,7 +35,7 @@
 </template>
 
 <script>
-  import echarts from 'echarts'
+  import * as echarts from 'echarts'
   export default {
     data () {
       return {

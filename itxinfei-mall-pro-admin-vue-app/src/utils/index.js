@@ -1,6 +1,13 @@
-import Vue from 'vue'
+/**
+ * 作者：心飞为你飞
+ * 主页：https://gitee.com/itxinfei
+ * 仓库：https://gitee.com/itxinfei/itxinfei-mall-pro
+ * 描述：通用工具；原 Vuex store.commit('resetStore') 迁移为 Pinia store 重置
+ */
 import router from '@/router'
-import store from '@/store'
+import { useCommonStore } from '@/store'
+import { useUserStore } from '@/store'
+import Cookies from 'js-cookie'
 
 /**
  * 获取uuid
@@ -53,7 +60,8 @@ export function treeDataTranslate (data, id = 'id', pid = 'parentId') {
  * 清除登录信息
  */
 export function clearLoginInfo () {
-  Vue.cookie.delete('token')
-  store.commit('resetStore')
+  Cookies.remove('token')
+  useCommonStore().resetStore()
+  useUserStore().resetStore()
   router.options.isAddDynamicMenuRoutes = false
 }
