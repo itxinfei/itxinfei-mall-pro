@@ -12,7 +12,7 @@
     <artifactId>itxinfei-mall-pro-generator</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
-    <description>gmall-generator基于renren-generator改造的适合本电商项目的代码生成器，
+    <description>itxinfei-mall-pro-generator，本电商项目的代码生成器，
         主要使用SpringSecurity控制权限
     </description>
 

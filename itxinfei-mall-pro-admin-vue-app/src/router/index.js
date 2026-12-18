@@ -151,7 +151,7 @@ function addDynamicMenuRoutes (menuList = [], parentRouteNames = '', level = 0) 
 }
 
 /**
- * 将菜单的 menuType 与组件路径映射（与原 renren-fast 模板逻辑一致）
+ * 将菜单的 menuType 与组件路径映射（与原 itxinfei-mall-pro-admin-legacy 模板逻辑一致）
  * @param {*} item 菜单项
  */
 function menu2path (item) {

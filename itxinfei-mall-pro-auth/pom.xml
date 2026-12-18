@@ -9,7 +9,7 @@
     </parent>
     <modelVersion>4.0.0</modelVersion>
 
-    <artifactId>gmall-auth</artifactId>
+    <artifactId>itxinfei-mall-pro-auth</artifactId>
 
     <dependencies>
         <dependency>

@@ -50,7 +50,7 @@
 ---
 
 ## 📌 项目简介  
-**Gmall** 是一个面向中小型企业的开源电商平台，支持从商品上架、订单处理到支付结算的全流程管理。  
+**itxinfei Mall** 是一个面向中小型企业的开源电商平台，支持从商品上架、订单处理到支付结算的全流程管理。  
 系统设计目标：  
 - **高可用性**：基于微服务架构支持水平扩展  
 - **业务灵活**：模块化设计适配多种电商模式（B2C/B2B/团购）  
@@ -100,14 +100,14 @@
 **实际模块（根 POM `<module>`，共 21 个）**：`itxinfei-mall-pro-admin`（运营后台聚合）、`-gateway`（网关）、`-auth`（鉴权）、`-product`/`-pms`（商品）、`-order`/`-oms`（订单）、`-pay`（支付）、`-ware`/`-wms`（仓储）、`-member`/`-ums`（会员/用户）、`-coupon`/`-sms`（营销/短信）、`-cart`（购物车）、`-search`/`-index`/`-item`（搜索/首页/商品项）、`-core`/`-common`/`-third-party`（核心/公共/第三方）。
 
 **课件规划的 8 大业务域（与上述模块对应，名称为教学口径）**：
-1. **gmall-auth**：统一鉴权中心（JWT + OAuth2）
-2. **gmall-gateway**：API 网关（路由/限流/熔断）
-3. **gmall-product**：商品服务（Elasticsearch 全文检索）
-4. **gmall-order**：订单服务（Seata 分布式事务）
-5. **gmall-payment**：支付服务（支付宝沙箱/微信支付 SDK）
-6. **gmall-wms**：仓储服务（库存扣减/锁定）
-7. **gmall-report**：数据报表（ECharts 可视化）
-8. **gmall-config**：配置中心（Nacos 动态配置）
+1. **itxinfei-mall-pro-auth**：统一鉴权中心（JWT + OAuth2）
+2. **itxinfei-mall-pro-gateway**：API 网关（路由/限流/熔断）
+3. **itxinfei-mall-pro-product**：商品服务（Elasticsearch 全文检索）
+4. **itxinfei-mall-pro-order**：订单服务（Seata 分布式事务）
+5. **itxinfei-mall-pro-payment**：支付服务（支付宝沙箱/微信支付 SDK）
+6. **itxinfei-mall-pro-wms**：仓储服务（库存扣减/锁定）
+7. **itxinfei-mall-pro-report**：数据报表（ECharts 可视化）
+8. **itxinfei-mall-pro-config**：配置中心（Nacos 动态配置）
 
 ---
 
@@ -132,7 +132,7 @@
 以下来自仓库源码、SQL 脚本与根 POM，是工程结构与版本统计，不是性能压测数据：
 
 - **21 个 Maven 模块、934 个 Java 文件、110 个 Vue 页面**（`itxinfei-mall-pro-admin-vue-app`，Vue 3.5 + Element Plus 2.14 + Vite 8）
-- **10 个 SQL 脚本**：`sql/guli_*.sql` 六库（admin/oms/pms/sms/ums/wms）+ `renren-fast/db/` 四方言脚本（mysql/oracle/postgresql/sqlserver，同一套权限表的多方言版本）
+- **10 个 SQL 脚本**：`sql/itxinfei_*.sql` 六库（admin/oms/pms/sms/ums/wms）+ `itxinfei-mall-pro-admin-legacy/db/` 四方言脚本（mysql/oracle/postgresql/sqlserver，同一套权限表的多方言版本）
 - **3 个演示端**：运营后台 / 用户端 / 商家后台（`admin / demo123456`，静态 mock）
 - 技术基线 **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0 / MyBatis-Plus 3.5.18.1**
 - **4 条核心业务流程**：商品上架、下单、支付回调、售后退款（课件流程，真实链路需接入中间件与支付渠道后验证）
@@ -151,22 +151,22 @@
 
 ## 📁 模块功能详解  
 ### 核心业务模块  
-#### 1. **商品服务（gmall-product）**  
+#### 1. **商品服务（itxinfei-mall-pro-product）**  
 - 支持SKU多规格管理（颜色/尺寸/库存）  
 - Elasticsearch实现商品搜索（分词/聚合查询）  
 - 文件上传整合MinIO（支持图片/视频存储）  
 
-#### 2. **订单服务（gmall-order）**  
+#### 2. **订单服务（itxinfei-mall-pro-order）**  
 - Seata保障下单、扣库存、支付的事务一致性  
 - 订单分表策略（按用户ID哈希分片）  
 - 订单超时自动关闭（RabbitMQ延迟队列）  
 
-#### 3. **支付服务（gmall-payment）**  
+#### 3. **支付服务（itxinfei-mall-pro-payment）**  
 - 支付宝沙箱/微信支付SDK集成  
 - 支付记录持久化（MySQL + Redis双写）  
 - 支付对账系统（定时任务校验差异订单）  
 
-#### 4. **仓储服务（gmall-wms）**  
+#### 4. **仓储服务（itxinfei-mall-pro-wms）**  
 - 库存扣减策略（乐观锁防超卖）  
 - 库存预警机制（阈值提醒）  
 - 仓库分仓管理（支持多地库存同步）  
@@ -175,13 +175,13 @@
 
 ## 💾 数据库设计
 
-> 下表的「数据量级」与分表方案是课件容量目标，非本仓实测数据；仓库实际随附脚本为 `sql/guli_*.sql`（guli_admin/oms/pms/sms/ums/wms 六库）与 `renren-fast/db/` 四方言脚本，建库时以这些脚本为准。
+> 下表的「数据量级」与分表方案是课件容量目标，非本仓实测数据；仓库实际随附脚本为 `sql/itxinfei_*.sql`（itxinfei_admin/oms/pms/sms/ums/wms 六库）与 `itxinfei-mall-pro-admin-legacy/db/` 四方言脚本，建库时以这些脚本为准。
 
 | 数据库名（课件规划） | 目标量级     | 核心表设计                                                                 |
 |-------------------|--------------|----------------------------------------------------------------------------|
-| `gmall_product`   | 500 万+（目标） | 商品表（字段含 SPU/SKU 结构、分类、属性）                                     |
-| `gmall_order`     | 1 亿+（目标）   | 订单主表 + 子表（课件规划按月份拆分 / ShardingSphere，未在根 POM 锁定）        |
-| `gmall_payment`   | 实时写入     | 支付记录表（支付宝/微信交易号索引）                                         |
+| `itxinfei_product`   | 500 万+（目标） | 商品表（字段含 SPU/SKU 结构、分类、属性）                                     |
+| `itxinfei_order`     | 1 亿+（目标）   | 订单主表 + 子表（课件规划按月份拆分 / ShardingSphere，未在根 POM 锁定）        |
+| `itxinfei_payment`   | 实时写入     | 支付记录表（支付宝/微信交易号索引）                                         |
 | `clickhouse_log`  | 10 亿+（目标）  | 用户行为日志（埋点数据实时分析，ClickHouse 为课件规划）                        |
 
 ---
@@ -190,17 +190,17 @@
 
 ### 快速部署指南
 
-> 以下为课件式启动顺序；仓库实际 SQL 脚本在 `sql/guli_*.sql` 与 `renren-fast/db/`，各服务 jar 名以对应模块 `target/` 下产物为准（如 `itxinfei-mall-pro-gateway/target/itxinfei-mall-pro-gateway-*.jar`）。中间件（Nacos/MySQL/Redis/RocketMQ 等）需按各模块配置自行准备。
+> 以下为课件式启动顺序；仓库实际 SQL 脚本在 `sql/itxinfei_*.sql` 与 `itxinfei-mall-pro-admin-legacy/db/`，各服务 jar 名以对应模块 `target/` 下产物为准（如 `itxinfei-mall-pro-gateway/target/itxinfei-mall-pro-gateway-*.jar`）。中间件（Nacos/MySQL/Redis/RocketMQ 等）需按各模块配置自行准备。
 
 ```bash
 # 1. 准备并启动依赖中间件（按本机环境，示例）
 #    Nacos / MySQL 8 / Redis / RocketMQ 等
 
 # 2. 初始化数据库（按实际脚本逐个导入，库名与数据源配置一致）
-mysql -u root -p < sql/guli_admin.sql
-mysql -u root -p < sql/guli_pms.sql
-mysql -u root -p < sql/guli_oms.sql
-# ...其余 guli_sms / guli_ums / guli_wms，以及 renren-fast/db/mysql.sql（如使用 renren 权限库）
+mysql -u root -p < sql/itxinfei_admin.sql
+mysql -u root -p < sql/itxinfei_pms.sql
+mysql -u root -p < sql/itxinfei_oms.sql
+# ...其余 itxinfei_sms / itxinfei_ums / itxinfei_wms，以及 itxinfei-mall-pro-admin-legacy/db/mysql.sql（如使用 itxinfei 权限库）
 
 # 3. 构建并启动微服务
 mvn clean package -DskipTests
@@ -217,7 +217,7 @@ npm run dev
 
 ### 自定义 Maven 依赖
 
-> 课件示例坐标 `com.gmall:gmall-es-sdk`、`com.gmall:gmall-payment-utils` 并非本仓真实构件，仅用于说明如何引入自研 SDK；实际模块坐标以各 `pom.xml` 的 `groupId/artifactId` 为准。
+> 课件示例坐标 `com.itxinfei:itxinfei-es-sdk`、`com.itxinfei:itxinfei-payment-utils` 并非本仓真实构件，仅用于说明如何引入自研 SDK；实际模块坐标以各 `pom.xml` 的 `groupId/artifactId` 为准。
 
 ```xml
 <!-- 示例：引入自研商品搜索 SDK（坐标需替换为真实构件） -->
@@ -231,11 +231,11 @@ npm run dev
 ---
 
 ## 📦 关联仓库协同  
-1. **Gmall-通用权限**  
+1. **itxinfei Mall-通用权限**  
    - 提供RBAC权限模型实现  
    - 支持商家角色权限隔离  
 
-2. **Gmall-数据分析平台**  
+2. **itxinfei Mall-数据分析平台**  
    - 基于Flink实时计算用户行为  
    - ClickHouse支撑大屏可视化  
 
@@ -279,12 +279,12 @@ npm run dev
 2. **数据初始化**：
    ```bash
    # 按实际脚本逐个导入（不存在 sql/init_base.sql，以下为真实脚本目录）
-   mysql -u root -p < sql/guli_admin.sql
-   # 其余 guli_pms / guli_oms / guli_sms / guli_ums / guli_wms
+   mysql -u root -p < sql/itxinfei_admin.sql
+   # 其余 itxinfei_pms / itxinfei_oms / itxinfei_sms / itxinfei_ums / itxinfei_wms
    ```
 
 3. **日志排查**：
-   - 日志输出以各服务 `logback`/`application.yml` 配置为准（课件示例路径 `logs/gmall/*.log` 非固定）
+   - 日志输出以各服务 `logback`/`application.yml` 配置为准（课件示例路径 `logs/itxinfei-mall-pro/*.log` 非固定）
    - 若启用 Actuator，可通过 `/actuator/prometheus` 暴露指标（需引入对应依赖）
 
 ---

@@ -1,7 +1,7 @@
 /**
- * Copyright (c) 2018 谷粒开源 All rights reserved.
+ * Copyright (c) 2026 itxinfei
  *
- * https://www.guli.cloud
+ * 
  *
  * 版权所有，侵权必究！
  */
@@ -20,11 +20,11 @@ import org.springframework.context.annotation.Primary;
 /**
  * 数据库配置
  *
- * @author Mark sunlightcs@gmail.com
+ * @author itxinfei
  */
 @Configuration
 public class DbConfig {
-    @Value("${guli.database: mysql}")
+    @Value("${itxinfei.database: mysql}")
     private String database;
     @Autowired
     private MySQLGeneratorDao mySQLGeneratorDao;

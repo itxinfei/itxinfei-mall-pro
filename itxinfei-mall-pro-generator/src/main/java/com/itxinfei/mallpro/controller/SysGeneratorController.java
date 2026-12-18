@@ -1,7 +1,7 @@
 /**
- * Copyright (c) 2018 谷粒开源 All rights reserved.
+ * Copyright (c) 2026 itxinfei
  *
- * https://www.guli.cloud
+ * 
  *
  * 版权所有，侵权必究！
  */
@@ -26,7 +26,7 @@ import java.util.Map;
 /**
  * 代码生成器
  *
- * @author Mark sunlightcs@gmail.com
+ * @author itxinfei
  */
 @Controller
 @RequestMapping("/sys/generator")
@@ -53,7 +53,7 @@ public class SysGeneratorController {
 		byte[] data = sysGeneratorService.generatorCode(tables.split(","));
 
 		response.reset();
-        response.setHeader("Content-Disposition", "attachment; filename=\"guli.zip\"");
+        response.setHeader("Content-Disposition", "attachment; filename=\"itxinfei.zip\"");
         response.addHeader("Content-Length", "" + data.length);
         response.setContentType("application/octet-stream; charset=UTF-8");
 

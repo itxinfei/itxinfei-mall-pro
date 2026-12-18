@@ -3,7 +3,7 @@ package com.itxinfei.mallpro.auth.service;
 import com.itxinfei.mallpro.core.bean.Resp;
 import com.itxinfei.mallpro.core.utils.JwtUtils;
 import com.itxinfei.mallpro.auth.config.JwtProperties;
-import com.itxinfei.mallpro.auth.feign.GmallUmsFeign;
+import com.itxinfei.mallpro.auth.feign.MallUmsFeign;
 import com.itxinfei.mallpro.ums.entity.Member;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,7 +19,7 @@ import java.util.Map;
 public class AuthService 
 {
 private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(AuthService.class);
-	private GmallUmsFeign gmallUmsFeign;
+	private MallUmsFeign gmallUmsFeign;
 	@Autowired
 	private JwtProperties jwtProperties;
 

@@ -1,5 +1,5 @@
 /**
- * Copyright 2018 谷粒开源 http://www.guli.cloud
+ * Copyright (c) 2026 itxinfei
  * <p>
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -22,7 +22,7 @@ import java.util.Map;
 /**
  * 数据库接口
  *
- * @author Mark sunlightcs@gmail.com
+ * @author itxinfei
  * @since 2018-07-24
  */
 public interface GeneratorDao {

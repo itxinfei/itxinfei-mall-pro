@@ -1,6 +1,6 @@
 # 心飞商城（Mall Pro）设计规范
 
-适用范围：`itxinfei-mall-pro/gulimall-admin-vue-app`（Vue 2.5 + Element UI 2.8.2 + webpack）。
+适用范围：`itxinfei-mall-pro/itxinfei-mall-pro-admin-vue-app`（Vue 2.5 + Element UI 2.8.2 + webpack）。
 
 ## 1. 定位
 

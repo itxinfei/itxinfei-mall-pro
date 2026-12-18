@@ -22,7 +22,7 @@ import java.util.zip.ZipOutputStream;
 /**
  * 代码生成器   工具类
  *
- * @author chenshun
+ * @author itxinfei
  * @email sunlightcs@gmail.com
  * @date 2016年12月19日 下午11:40:24
  */
@@ -100,7 +100,7 @@ public class GenUtils {
         prop.put("file.resource.loader.class", "org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader" );
         Velocity.init(prop);
         String mainPath = config.getString("mainPath" );
-        mainPath = StringUtils.isBlank(mainPath) ? "io.guli" : mainPath;
+        mainPath = StringUtils.isBlank(mainPath) ? "com.itxinfei.mallpro" : mainPath;
         //封装模板数据
         Map<String, Object> map = new HashMap<>();
         map.put("tableName", tableEntity.getTableName());

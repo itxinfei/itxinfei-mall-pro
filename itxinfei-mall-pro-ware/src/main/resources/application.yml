@@ -27,4 +27,4 @@ mybatis-plus:
 
 logging:
   level:
-    com.atguigu: debug
+    com.itxinfei: debug

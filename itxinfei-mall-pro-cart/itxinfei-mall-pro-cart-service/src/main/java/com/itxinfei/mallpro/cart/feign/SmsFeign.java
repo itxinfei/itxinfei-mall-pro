@@ -1,6 +1,6 @@
 package com.itxinfei.mallpro.cart.feign;
 
-import com.itxinfei.mallpro.sms.api.GmallSmsApi;
+import com.itxinfei.mallpro.sms.api.MallSmsApi;
 import org.springframework.cloud.openfeign.FeignClient;
 
 /**
@@ -8,5 +8,5 @@ import org.springframework.cloud.openfeign.FeignClient;
  * @since 2020/1/26 15:01
  */
 @FeignClient("sms-server")
-public interface SmsFeign extends GmallSmsApi {
+public interface SmsFeign extends MallSmsApi {
 }

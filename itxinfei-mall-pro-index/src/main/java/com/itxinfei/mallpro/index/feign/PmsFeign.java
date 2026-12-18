@@ -1,6 +1,6 @@
 package com.itxinfei.mallpro.index.feign;
 
-import com.itxinfei.mallpro.pms.api.GmallPmsApi;
+import com.itxinfei.mallpro.pms.api.MallPmsApi;
 import org.springframework.cloud.openfeign.FeignClient;
 
 /**
@@ -8,5 +8,5 @@ import org.springframework.cloud.openfeign.FeignClient;
  * @since 2020/1/17 22:20
  */
 @FeignClient("pms-server")
-public interface PmsFeign extends GmallPmsApi{
+public interface PmsFeign extends MallPmsApi{
 }

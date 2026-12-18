@@ -1,7 +1,7 @@
 /**
- * Copyright (c) 2018 谷粒开源 All rights reserved.
+ * Copyright (c) 2026 itxinfei
  *
- * https://www.guli.cloud
+ * 
  *
  * 版权所有，侵权必究！
  */
@@ -26,7 +26,7 @@ import java.util.zip.ZipOutputStream;
 /**
  * 代码生成器
  *
- * @author Mark sunlightcs@gmail.com
+ * @author itxinfei
  */
 @Service
 public class SysGeneratorService {

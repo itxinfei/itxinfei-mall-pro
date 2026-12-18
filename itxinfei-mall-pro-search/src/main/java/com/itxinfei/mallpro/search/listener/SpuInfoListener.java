@@ -5,7 +5,7 @@ import com.itxinfei.mallpro.core.bean.Resp;
 import com.itxinfei.mallpro.pms.entity.*;
 import com.itxinfei.mallpro.search.entity.Goods;
 import com.itxinfei.mallpro.search.entity.SearchAttr;
-import com.itxinfei.mallpro.search.feign.GmallPmsFeign;
+import com.itxinfei.mallpro.search.feign.MallPmsFeign;
 import com.itxinfei.mallpro.search.repository.GoodsRepository;
 import org.springframework.amqp.core.ExchangeTypes;
 import org.springframework.amqp.rabbit.annotation.Exchange;
@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 @Component
 public class SpuInfoListener {
     @Autowired
-    private GmallPmsFeign gmallPmsFeign;
+    private MallPmsFeign gmallPmsFeign;
     @Autowired
     private GoodsRepository goodsRepository;
 
