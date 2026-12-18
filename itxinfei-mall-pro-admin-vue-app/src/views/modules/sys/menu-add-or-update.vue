@@ -63,7 +63,7 @@
           </el-col>
           <el-col :span="2" class="icon-list__tips">
             <el-tooltip placement="top" effect="light">
-              <template #content>全站推荐使用SVG Sprite, 详细请参考:<a href="//github.com/daxiongYang/renren-fast-vue/blob/master/src/icons/index.js" target="_blank">icons/index.js</a>描述</template>
+              <template #content>全站推荐使用 SVG Sprite 图标，可在图标目录统一维护 SVG 资源</template>
               <i class="el-icon-warning"></i>
             </el-tooltip>
           </el-col>
