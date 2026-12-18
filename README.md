@@ -1,40 +1,53 @@
+<p align="center"><img src="docs/brand/banner.png" alt="ITXINFEI MALL PRO" width="100%"/></p>
 
-<div align="center">
-
-<h1 style="font-size: 36px;">🛒 Gmall 电商平台</h1>
-
-**一站式电商解决方案 | 支持商品管理、订单处理、支付集成、用户系统**  
-</div>
-
-> 官网：<https://itxinfei-mall-pro.pages.dev/> ｜ 演示：<https://itxinfei-mall-pro.pages.dev/demo/>（访问码 itxinfei） ｜ 仓库：<https://gitee.com/itxinfei/itxinfei-mall-pro> · <https://github.com/itxinfei/itxinfei-mall-pro>
-
+<h1 align="center">心飞商城 · 微服务电商平台</h1>
 
 <p align="center">
-  <img alt="JDK" src="https://img.shields.io/badge/JDK-1.8%2B-brightgreen">
-  <img alt="Maven" src="https://img.shields.io/badge/Maven-3.x%2B-yellowgreen">
-  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-2.1.6.RELEASE-blueviolet">
-  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-Greenwich.SR2-orange">
-
-  <img alt="MyBatis Plus" src="https://img.shields.io/badge/MyBatis%20Plus-3.2.0-green">
-  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-5.1.46-red">
-  <img alt="Nacos" src="https://img.shields.io/badge/Nacos-0.2.2.RELEASE-purple">
-  <img alt="Seata" src="https://img.shields.io/badge/Seata-0.9.0-yellowgreen">
-
-  <img alt="Swagger" src="https://img.shields.io/badge/Swagger-2.7.0-blue">
-  <img alt="Lombok" src="https://img.shields.io/badge/Lombok-1.18.4-yellow">
-  <img alt="Druid" src="https://img.shields.io/badge/Druid-1.1.13-lightgrey">
-  <img alt="Shiro" src="https://img.shields.io/badge/Shiro-1.4.0-red">
-
-  <img alt="Hutool" src="https://img.shields.io/badge/Hutool-5.0.7-teal">
-  <img alt="Aliyun OSS" src="https://img.shields.io/badge/Aliyun%20OSS-3.1.0-orange">
-  <img alt="Kaptcha" src="https://img.shields.io/badge/Kaptcha-0.0.9-purple">
-  <img alt="Joda-Time" src="https://img.shields.io/badge/Joda-Time-2.9.9-brown">
+  <b>商品 · 订单 · 支付 · 仓储 · 营销 · 会员 · 数据报表全链路</b><br/>
+  21 个 Maven 模块、934 个 Java 文件、110 个前端页面、3 个演示端；Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0 + JDK 25
 </p>
+
 <p align="center">
-  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-mall-pro/badge/star.svg?theme=gvp" alt="star" /></a>
-  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/members"><img src="https://gitee.com/itxinfei/itxinfei-mall-pro/badge/fork.svg?theme=gvp" alt="fork" /></a>
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/itxinfei-mall-pro/"><b>🌐 官网首页</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-mall-pro/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-mall-pro/demo/app/"><b>📱 用户端演示</b></a> ·
+  <a href="https://itxinfei.github.io/itxinfei-mall-pro/demo/merchant/"><b>🏪 商家后台演示</b></a>
 </p>
 
+<p align="center">
+  <b>Cloudflare</b>　
+  <a href="https://itxinfei-mall-pro.pages.dev/"><b>🌐 官网首页</b></a> ·
+  <a href="https://itxinfei-mall-pro.pages.dev/demo/admin/"><b>🖥 运营后台演示</b></a> ·
+  <a href="https://itxinfei-mall-pro.pages.dev/demo/app/"><b>📱 用户端演示</b></a> ·
+  <a href="https://itxinfei-mall-pro.pages.dev/demo/merchant/"><b>🏪 商家后台演示</b></a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro" target="_blank">Gitee</a> ·
+  <a href="https://github.com/itxinfei/itxinfei-mall-pro" target="_blank">GitHub</a> ·
+  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/releases">Releases</a>
+</p>
+
+<p align="center">
+  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/stargazers"><img src="https://gitee.com/itxinfei/itxinfei-mall-pro/badge/star.svg?theme=gvp" alt="star"></a>
+  <a href="https://gitee.com/itxinfei/itxinfei-mall-pro/members"><img src="https://gitee.com/itxinfei/itxinfei-mall-pro/badge/fork.svg?theme=gvp" alt="fork"></a>
+</p>
+
+<p align="center">
+  <img alt="JDK" src="https://img.shields.io/badge/JDK-25-brightgreen">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.0.10-blueviolet">
+  <img alt="Spring Cloud" src="https://img.shields.io/badge/Spring%20Cloud-2025.1.5-orange">
+  <img alt="Spring Cloud Alibaba" src="https://img.shields.io/badge/Spring%20Cloud%20Alibaba-2025.1.0.0-red">
+  <img alt="MyBatis-Plus" src="https://img.shields.io/badge/MyBatis%20Plus-3.5.18.1-green">
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue">
+</p>
+
+<p align="center"><b>简体中文</b> · <a href="README.en.md">English</a></p>
+
+<p align="center"><sub>演示站为静态 mock 数据，不连接真实后端、支付与中间件；访问码 <code>itxinfei</code>（Cloudflare 与 GitHub Pages 一致），运营后台 / 用户端 / 商家后台均为 <code>admin / demo123456</code>，已预填，点登录即可进入。完整后端部署见「部署与依赖」。GitHub Pages 为备用镜像。</sub></p>
+
+---
 
 ## 📌 项目简介  
 **Gmall** 是一个面向中小型企业的开源电商平台，支持从商品上架、订单处理到支付结算的全流程管理。  
@@ -60,57 +73,69 @@
 
 ---
 
-## 🧩 用户端口  
+## 🧩 用户端口
+
+> 以下为课件规划的三类端口；当前仓库实际随附并可运行的前端为 `itxinfei-mall-pro-admin-vue-app`（Vue 3.5 + Element Plus + Vite，运营/商家后台同一工程的不同演示入口）。用户端 App（Weex）与商家入驻端（React）为课件规划，未在本仓提供对应工程。
+
 | 端口类型       | 功能描述                                                                 | 技术实现                  |
 |----------------|--------------------------------------------------------------------------|---------------------------|
-| **后台管理端** | 商品管理、订单审核、库存监控、促销配置                                    | Vue3 + Element Plus       |
-| **用户端App**  | 商品浏览、下单支付、订单追踪、售后申请                                      | Weex + WebSocket实时通知  |
-| **商家入驻端** | 店铺管理、商品发布、财务结算                                                | React + Ant Design        |
+| **后台管理端** | 商品管理、订单审核、库存监控、促销配置                                    | Vue 3 + Element Plus（已随仓） |
+| **用户端 App**  | 商品浏览、下单支付、订单追踪、售后申请                                      | 课件规划：Weex + WebSocket（未随仓） |
+| **商家入驻端** | 店铺管理、商品发布、财务结算                                                | 课件规划：React + Ant Design（未随仓） |
 
 ---
 
 ## 📐 项目架构  
-### 系统架构全景  
-![系统架构](docs/mall-pro-architecture.svg)
-**核心设计原则**：  
-- **微服务化**：基于Spring Cloud Alibaba拆分为8大业务域  
-- **数据分层**：OLTP（MySQL）与OLAP（ClickHouse）分离  
-- **多级缓存**：Redis热点缓存 + Caffeine本地缓存  
+### 系统架构全景
 
-### 微服务架构详解  
-**服务划分**：  
-1. **gmall-auth**：统一鉴权中心（JWT + OAuth2）  
-2. **gmall-gateway**：API网关（路由/限流/熔断）  
-3. **gmall-product**：商品服务（Elasticsearch全文检索）  
-4. **gmall-order**：订单服务（Seata分布式事务）  
-5. **gmall-payment**：支付服务（支付宝沙箱/微信支付SDK）  
-6. **gmall-wms**：仓储服务（库存扣减/锁定）  
-7. **gmall-report**：数据报表（ECharts可视化）  
-8. **gmall-config**：配置中心（Nacos动态配置）  
+> 课件中的 `docs/mall-pro-architecture.svg` 架构图未随仓提供，以下按根 POM 实际模块与课件描述整理。
+
+**核心设计原则**：
+- **微服务化**：基于 Spring Cloud Alibaba 按业务域拆分（根 POM 现含 21 个 Maven 模块）
+- **数据分层**：OLTP（MySQL）为主，课件规划 OLAP（ClickHouse）分析
+- **多级缓存**：Redis 热点缓存 + 本地缓存（具体以各服务实现为准）
+
+### 微服务架构详解
+
+**实际模块（根 POM `<module>`，共 21 个）**：`itxinfei-mall-pro-admin`（运营后台聚合）、`-gateway`（网关）、`-auth`（鉴权）、`-product`/`-pms`（商品）、`-order`/`-oms`（订单）、`-pay`（支付）、`-ware`/`-wms`（仓储）、`-member`/`-ums`（会员/用户）、`-coupon`/`-sms`（营销/短信）、`-cart`（购物车）、`-search`/`-index`/`-item`（搜索/首页/商品项）、`-core`/`-common`/`-third-party`（核心/公共/第三方）。
+
+**课件规划的 8 大业务域（与上述模块对应，名称为教学口径）**：
+1. **gmall-auth**：统一鉴权中心（JWT + OAuth2）
+2. **gmall-gateway**：API 网关（路由/限流/熔断）
+3. **gmall-product**：商品服务（Elasticsearch 全文检索）
+4. **gmall-order**：订单服务（Seata 分布式事务）
+5. **gmall-payment**：支付服务（支付宝沙箱/微信支付 SDK）
+6. **gmall-wms**：仓储服务（库存扣减/锁定）
+7. **gmall-report**：数据报表（ECharts 可视化）
+8. **gmall-config**：配置中心（Nacos 动态配置）
 
 ---
 
 ## 🧱 技术架构体系  
 
-### 核心技术栈  
+### 核心技术栈
+
+> 版本以根 `pom.xml` 实测为准（Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0 / MyBatis-Plus 3.5.18.1）；下表中未在根 POM 锁定的中间件（RocketMQ/Kafka/ClickHouse/Seata/Prometheus 等）为课件规划或各模块可选集成，实际依赖以各模块 `pom.xml` 为准。
+
 | 层级         | 技术选型                                                                 |
 |--------------|--------------------------------------------------------------------------|
-| **前端**     | Vue3 + React + Weex + ECharts + Vant                                    |
-| **网关层**   | Spring Cloud Gateway + Sentinel                                         |
-| **服务层**   | Spring Boot 2.7 + MyBatis Plus + MapStruct                              |
-| **消息队列** | RocketMQ 4.9 + Kafka 3.0                                                |
-| **数据层**   | MySQL 8.0 + Redis 6.2 + ClickHouse 22.3                                |
-| **中间件**   | Nacos 2.1 + Seata 1.6 + XXL-JOB                                        |
-| **监控**     | Prometheus + Grafana + SkyWalking                                       |
+| **前端**     | Vue 3.5 + Element Plus + Vite（`itxinfei-mall-pro-admin-vue-app`，已随仓）；React/Weex 为课件规划 |
+| **网关层**   | Spring Cloud Gateway + Sentinel（以实际模块依赖为准）                    |
+| **服务层**   | Spring Boot 4.0.10 + Spring Cloud 2025.1.5 + Spring Cloud Alibaba 2025.1.0.0 + MyBatis-Plus 3.5.18.1 |
+| **消息队列** | 课件规划 RocketMQ / Kafka（具体版本以模块依赖为准）                       |
+| **数据层**   | MySQL 8.0 + Redis（课件规划 ClickHouse 分析库）                           |
+| **中间件**   | Nacos（注册/配置）；Seata / XXL-JOB 等为课件规划                           |
+| **监控**     | 课件规划 Prometheus + Grafana + SkyWalking                               |
 
 ## 关键数字
 
-以上是工程结构与版本统计，不是性能压测数据：
+以下来自仓库源码、SQL 脚本与根 POM，是工程结构与版本统计，不是性能压测数据：
 
-- **3 类端口**：后台管理端（Vue3）、用户端 App（Weex）、商家入驻端（React）
-- **7 层技术栈**：前端 / 网关 / 服务 / 消息队列 / 数据 / 中间件 / 监控，共 20+ 组件
-- 核心版本：Spring Cloud Gateway + Sentinel，RocketMQ 4.9 / Kafka 3.0，MySQL 8.0 / Redis 6.2 / ClickHouse 22.3，Nacos 2.1 / Seata 1.6
-- **4 条核心流程**：商品上架、下单、支付回调、售后退款
+- **21 个 Maven 模块、934 个 Java 文件、110 个 Vue 页面**（`itxinfei-mall-pro-admin-vue-app`，Vue 3.5 + Element Plus 2.14 + Vite 8）
+- **10 个 SQL 脚本**：`sql/guli_*.sql` 六库（admin/oms/pms/sms/ums/wms）+ `renren-fast/db/` 四方言脚本（mysql/oracle/postgresql/sqlserver，同一套权限表的多方言版本）
+- **3 个演示端**：运营后台 / 用户端 / 商家后台（`admin / demo123456`，静态 mock）
+- 技术基线 **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / Spring Cloud Alibaba 2025.1.0.0 / MyBatis-Plus 3.5.18.1**
+- **4 条核心业务流程**：商品上架、下单、支付回调、售后退款（课件流程，真实链路需接入中间件与支付渠道后验证）
 
 ---
 
@@ -148,42 +173,57 @@
 
 ---
 
-## 💾 数据库设计  
-| 数据库名          | 数据量级     | 核心表设计                                                                 |
+## 💾 数据库设计
+
+> 下表的「数据量级」与分表方案是课件容量目标，非本仓实测数据；仓库实际随附脚本为 `sql/guli_*.sql`（guli_admin/oms/pms/sms/ums/wms 六库）与 `renren-fast/db/` 四方言脚本，建库时以这些脚本为准。
+
+| 数据库名（课件规划） | 目标量级     | 核心表设计                                                                 |
 |-------------------|--------------|----------------------------------------------------------------------------|
-| `gmall_product`   | 500万+       | 商品表（字段含SPU/SKU结构、分类、属性）                                     |
-| `gmall_order`     | 1亿+         | 订单主表+子表（按月份拆分，ShardingSphere实现）                             |
+| `gmall_product`   | 500 万+（目标） | 商品表（字段含 SPU/SKU 结构、分类、属性）                                     |
+| `gmall_order`     | 1 亿+（目标）   | 订单主表 + 子表（课件规划按月份拆分 / ShardingSphere，未在根 POM 锁定）        |
 | `gmall_payment`   | 实时写入     | 支付记录表（支付宝/微信交易号索引）                                         |
-| `clickhouse_log`  | 10亿+        | 用户行为日志（埋点数据实时分析）                                            |
+| `clickhouse_log`  | 10 亿+（目标）  | 用户行为日志（埋点数据实时分析，ClickHouse 为课件规划）                        |
 
 ---
 
-## 🧰 部署与依赖  
-### 快速部署指南  
+## 🧰 部署与依赖
+
+### 快速部署指南
+
+> 以下为课件式启动顺序；仓库实际 SQL 脚本在 `sql/guli_*.sql` 与 `renren-fast/db/`，各服务 jar 名以对应模块 `target/` 下产物为准（如 `itxinfei-mall-pro-gateway/target/itxinfei-mall-pro-gateway-*.jar`）。中间件（Nacos/MySQL/Redis/RocketMQ 等）需按各模块配置自行准备。
+
 ```bash
-# 1. 安装依赖中间件
-docker-compose up -d
+# 1. 准备并启动依赖中间件（按本机环境，示例）
+#    Nacos / MySQL 8 / Redis / RocketMQ 等
 
-# 2. 初始化数据库
-mysql -u root -p gmall_product < sql/init_product.sql
+# 2. 初始化数据库（按实际脚本逐个导入，库名与数据源配置一致）
+mysql -u root -p < sql/guli_admin.sql
+mysql -u root -p < sql/guli_pms.sql
+mysql -u root -p < sql/guli_oms.sql
+# ...其余 guli_sms / guli_ums / guli_wms，以及 renren-fast/db/mysql.sql（如使用 renren 权限库）
 
-# 3. 启动微服务
-mvn clean install && java -jar gmall-gateway.jar
+# 3. 构建并启动微服务
+mvn clean package -DskipTests
+java -jar itxinfei-mall-pro-gateway/target/itxinfei-mall-pro-gateway-*.jar
 ```
 
-### 自定义Maven依赖  
-```xml
-<!-- 商品搜索模块 -->
-<dependency>
-  <groupId>com.gmall</groupId>
-  <artifactId>gmall-es-sdk</artifactId>
-  <version>1.0.0</version>
-</dependency>
+前端管理端：
 
-<!-- 支付工具类 -->
+```bash
+cd itxinfei-mall-pro-admin-vue-app
+npm install
+npm run dev
+```
+
+### 自定义 Maven 依赖
+
+> 课件示例坐标 `com.gmall:gmall-es-sdk`、`com.gmall:gmall-payment-utils` 并非本仓真实构件，仅用于说明如何引入自研 SDK；实际模块坐标以各 `pom.xml` 的 `groupId/artifactId` 为准。
+
+```xml
+<!-- 示例：引入自研商品搜索 SDK（坐标需替换为真实构件） -->
 <dependency>
-  <groupId>com.gmall</groupId>
-  <artifactId>gmall-payment-utils</artifactId>
+  <groupId>com.example</groupId>
+  <artifactId>your-es-sdk</artifactId>
   <version>1.0.0</version>
 </dependency>
 ```
@@ -230,28 +270,30 @@ mvn clean install && java -jar gmall-gateway.jar
 
 <p align="center"><sub>演示入口页</sub></p>
 
-## 📝 注意事项  
-1. **部署依赖**：  
-   - 需安装JDK1.8+、Maven3.3+、Docker  
-   - 中间件依赖：Nacos、Redis、RocketMQ  
+## 📝 注意事项
 
-2. **数据初始化**：  
+1. **部署依赖**：
+   - 需安装 JDK 25、Maven 3.9+、Node.js 24.16.0（前端）；Docker 可选
+   - 中间件依赖以各模块配置为准：Nacos、MySQL 8、Redis，以及课件规划的 RocketMQ 等
+
+2. **数据初始化**：
    ```bash
-   # 初始化基础数据
-   mysql -u root -p gmall_product < sql/init_base.sql
+   # 按实际脚本逐个导入（不存在 sql/init_base.sql，以下为真实脚本目录）
+   mysql -u root -p < sql/guli_admin.sql
+   # 其余 guli_pms / guli_oms / guli_sms / guli_ums / guli_wms
    ```
 
-3. **日志排查**：  
-   - 日志目录：`logs/gmall/*.log`  
-   - 关键指标监控：`/actuator/prometheus`  
+3. **日志排查**：
+   - 日志输出以各服务 `logback`/`application.yml` 配置为准（课件示例路径 `logs/gmall/*.log` 非固定）
+   - 若启用 Actuator，可通过 `/actuator/prometheus` 暴露指标（需引入对应依赖）
 
 ---
 
 ## 边界
 
-- 这是电商平台学习 / 二次开发工程，未附在线演示站，未做生产级压测与安全审计。
-- 部署依赖 JDK、Maven、Docker 及 Nacos / Redis / RocketMQ 等中间件，数据需按 `sql/` 脚本初始化。
-- 支付回调、分布式事务等链路请在接入真实支付渠道前自行完整验证。
+- 这是电商平台学习 / 二次开发工程，随附 `docs/demo/` 三端静态演示（mock 数据，不对接真实后端）；未做生产级压测与安全审计。
+- 部署依赖 JDK 25、Maven 3.9+、Node 24.16.0 及 Nacos / MySQL / Redis 等中间件，数据需按 `sql/` 脚本初始化。
+- 课件中的 Weex/React 端、ClickHouse 分表、ShardingSphere、Seata 分布式事务、支付回调等为规划或可选集成，接入真实支付渠道与中间件前请自行完整验证。
 
 ## License
 
