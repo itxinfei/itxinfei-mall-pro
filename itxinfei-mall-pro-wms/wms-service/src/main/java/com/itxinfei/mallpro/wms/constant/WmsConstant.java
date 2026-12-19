@@ -1,7 +1,7 @@
 package com.itxinfei.mallpro.wms.constant;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/31 18:30
  */
 public interface WmsConstant {

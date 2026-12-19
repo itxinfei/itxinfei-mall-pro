@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 /**
  * 属性&属性分组关联
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-10 04:05:29
  */
 

@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 /**
  * 商品库存
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-11 15:49:45
  */
 

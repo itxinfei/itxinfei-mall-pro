@@ -4,7 +4,7 @@ import com.itxinfei.mallpro.ums.api.UmsApi;
 import org.springframework.cloud.openfeign.FeignClient;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/31 14:46
  */
 @FeignClient("ums-server")

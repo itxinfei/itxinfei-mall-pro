@@ -18,7 +18,7 @@ import com.itxinfei.mallpro.common.utils.R;
 /**
  * 采购信息
  *
- * @author leifengyang
+ * @author itxinfei
  * @email leifengyang@gmail.com
  * @date 2019-11-17 13:50:10
  */

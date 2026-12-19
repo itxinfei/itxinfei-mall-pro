@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 退货原因
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-30 10:17:57
  */
 public interface OrderReturnReasonService extends IService<OrderReturnReason> {

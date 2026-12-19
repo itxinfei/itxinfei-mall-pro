@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 退货原因
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-30 10:17:57
  */
 @Mapper

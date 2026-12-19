@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * 会员统计信息
  *
- * @author leifengyang
+ * @author itxinfei
  * @email leifengyang@gmail.com
  * @date 2019-10-08 09:47:05
  */

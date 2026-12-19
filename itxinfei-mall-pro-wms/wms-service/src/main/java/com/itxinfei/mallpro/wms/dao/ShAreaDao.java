@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 全国省市区信息
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 15:49:45
  */
 @Mapper

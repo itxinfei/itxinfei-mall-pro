@@ -1,7 +1,7 @@
 package com.itxinfei.mallpro.cart.constants;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/31 16:25
  */
 public interface CartConstant {

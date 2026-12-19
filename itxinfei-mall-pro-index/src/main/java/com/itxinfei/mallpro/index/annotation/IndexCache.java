@@ -5,7 +5,7 @@ import org.springframework.transaction.TransactionDefinition;
 import java.lang.annotation.*;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/25 19:40
  */
 @Target({ElementType.METHOD})

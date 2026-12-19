@@ -9,7 +9,7 @@ import java.util.Map;
 /**
  * 商品库存
  *
- * @author leifengyang
+ * @author itxinfei
  * @email leifengyang@gmail.com
  * @date 2019-10-08 09:59:40
  */

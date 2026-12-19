@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/30 11:44
  */
 public interface OmsApi {

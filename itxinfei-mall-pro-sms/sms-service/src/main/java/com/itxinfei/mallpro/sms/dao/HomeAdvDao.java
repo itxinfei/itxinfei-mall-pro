@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 首页轮播广告
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 @Mapper

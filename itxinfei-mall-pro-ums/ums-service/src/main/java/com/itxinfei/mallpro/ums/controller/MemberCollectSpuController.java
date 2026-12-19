@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.ums.service.MemberCollectSpuService;
 
 /**
  * 会员收藏的商品
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-27 19:50:04
  */
 

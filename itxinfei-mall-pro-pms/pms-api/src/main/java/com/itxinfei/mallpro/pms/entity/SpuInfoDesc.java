@@ -9,7 +9,7 @@ import lombok.Data;
 
 /**
  * spu信息介绍
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-10 04:05:29
  */
 

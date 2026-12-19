@@ -4,7 +4,7 @@ import com.itxinfei.mallpro.sms.api.MallSmsApi;
 import org.springframework.cloud.openfeign.FeignClient;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/26 15:01
  */
 @FeignClient("sms-server")

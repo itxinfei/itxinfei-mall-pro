@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * sku销售属性&值
  *
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-10 04:05:29
  */
 public interface SkuSaleAttrValueService extends IService<SkuSaleAttrValue> {

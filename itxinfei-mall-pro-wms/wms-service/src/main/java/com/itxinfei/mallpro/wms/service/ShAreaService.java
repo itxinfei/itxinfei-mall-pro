@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.wms.entity.ShArea;
 /**
  * 全国省市区信息
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 15:49:45
  */
 public interface ShAreaService extends IService<ShArea> {

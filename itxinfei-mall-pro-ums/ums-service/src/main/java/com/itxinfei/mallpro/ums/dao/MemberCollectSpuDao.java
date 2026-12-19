@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 会员收藏的商品
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-27 19:50:04
  */
 @Mapper

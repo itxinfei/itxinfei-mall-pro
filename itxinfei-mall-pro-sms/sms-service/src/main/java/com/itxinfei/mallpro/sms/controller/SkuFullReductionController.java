@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.sms.service.SkuFullReductionService;
 
 /**
  * 商品满减信息
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 

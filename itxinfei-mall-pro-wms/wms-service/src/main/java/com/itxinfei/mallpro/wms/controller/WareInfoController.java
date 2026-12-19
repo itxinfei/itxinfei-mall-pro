@@ -13,7 +13,7 @@ import java.util.Arrays;
 
 /**
  * 仓库信息
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 15:49:45
  */
 

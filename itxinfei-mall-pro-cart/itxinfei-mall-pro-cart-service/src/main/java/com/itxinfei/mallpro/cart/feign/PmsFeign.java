@@ -4,7 +4,7 @@ import com.itxinfei.mallpro.pms.api.MallPmsApi;
 import org.springframework.cloud.openfeign.FeignClient;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/26 13:56
  */
 @FeignClient("pms-server")

@@ -4,7 +4,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/10 21:40
  */
 @SpringBootApplication

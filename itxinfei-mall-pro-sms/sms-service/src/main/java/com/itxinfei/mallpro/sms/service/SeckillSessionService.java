@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 秒杀活动场次
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 public interface SeckillSessionService extends IService<SeckillSession> {

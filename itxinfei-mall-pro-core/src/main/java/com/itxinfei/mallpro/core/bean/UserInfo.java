@@ -3,7 +3,7 @@ package com.itxinfei.mallpro.core.bean;
 import lombok.Data;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/29 14:24
  */
 @Data

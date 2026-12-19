@@ -8,7 +8,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/27 18:40
  */
 @Configuration

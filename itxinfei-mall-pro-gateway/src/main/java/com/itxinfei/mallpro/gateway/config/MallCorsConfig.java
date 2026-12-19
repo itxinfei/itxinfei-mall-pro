@@ -7,7 +7,7 @@ import org.springframework.web.cors.reactive.CorsWebFilter;
 import org.springframework.web.cors.reactive.UrlBasedCorsConfigurationSource;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/11 0:47
  */
 @Configuration

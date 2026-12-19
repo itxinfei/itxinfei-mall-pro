@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/31 20:30
  * 1. 订单创建成功，发送消息到创建订单的路由
    2. 创建订单的路由转发消息给延时队列，延时队列的延时时间就是订单从创建到支付过程，允许的最大等待时间。延时队列不能有消费者（即消息不能被消费）

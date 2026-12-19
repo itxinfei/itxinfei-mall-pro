@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.*;
 /**
  * spu属性值
  *
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-10 04:05:29
  */
 

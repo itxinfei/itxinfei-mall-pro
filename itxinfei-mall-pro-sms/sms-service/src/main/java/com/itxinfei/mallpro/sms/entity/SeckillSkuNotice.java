@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * 秒杀商品通知订阅
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-11 18:31:30
  */
 

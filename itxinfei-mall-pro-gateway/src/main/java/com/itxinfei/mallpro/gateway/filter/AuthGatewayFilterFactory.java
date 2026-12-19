@@ -6,7 +6,7 @@ import org.springframework.cloud.gateway.filter.factory.AbstractGatewayFilterFac
 import org.springframework.stereotype.Component;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/28 16:55
  * 过滤器工厂
  * 规范:工厂类要以****GatewayFilterFactory为结尾，前面的名称为配置文件的属性，所以配置文件中就用Auth作为属性

@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 秒杀活动场次
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 @Mapper

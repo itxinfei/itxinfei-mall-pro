@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * 优惠券领取历史记录
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-11 18:31:30
  */
 

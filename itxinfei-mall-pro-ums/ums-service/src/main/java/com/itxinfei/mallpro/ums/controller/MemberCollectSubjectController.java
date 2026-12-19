@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.ums.service.MemberCollectSubjectService;
 
 /**
  * 会员收藏的专题活动
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-27 19:50:04
  */
 

@@ -18,7 +18,7 @@ import com.itxinfei.mallpro.sms.service.SkuBoundsService;
 
 /**
  * 商品sku积分设置
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 

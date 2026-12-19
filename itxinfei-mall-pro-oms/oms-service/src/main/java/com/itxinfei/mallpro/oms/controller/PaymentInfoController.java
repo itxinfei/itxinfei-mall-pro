@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.oms.service.PaymentInfoService;
 
 /**
  * 支付信息表
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-30 10:17:57
  */
 

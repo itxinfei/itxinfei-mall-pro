@@ -9,7 +9,7 @@ import lombok.Data;
 
 /**
  * 秒杀活动商品关联
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-11 18:31:30
  */
 

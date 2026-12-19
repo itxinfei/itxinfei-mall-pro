@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/30 11:19
  */
 @RestController

@@ -17,7 +17,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadPoolExecutor;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/26 13:29
  */
 @Service

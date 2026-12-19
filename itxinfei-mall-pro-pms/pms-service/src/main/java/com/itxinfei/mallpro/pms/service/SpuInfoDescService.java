@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.pms.entity.SpuInfoDesc;
 /**
  * spu信息介绍
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-10 04:05:29
  */
 public interface SpuInfoDescService extends IService<SpuInfoDesc> {

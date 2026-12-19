@@ -19,7 +19,7 @@ import com.itxinfei.mallpro.common.utils.R;
 /**
  * 品牌分类关联
  *
- * @author leifengyang
+ * @author itxinfei
  * @email leifengyang@gmail.com
  * @date 2019-11-17 21:25:25
  */

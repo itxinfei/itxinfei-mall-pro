@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 会员收藏的专题活动
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-27 19:50:04
  */
 public interface MemberCollectSubjectService extends IService<MemberCollectSubject> {

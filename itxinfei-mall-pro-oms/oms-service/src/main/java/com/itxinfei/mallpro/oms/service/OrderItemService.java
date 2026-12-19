@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 订单项信息
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-30 10:17:57
  */
 public interface OrderItemService extends IService<OrderItem> {

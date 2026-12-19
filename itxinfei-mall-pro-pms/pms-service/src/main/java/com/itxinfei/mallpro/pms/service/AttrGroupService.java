@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 属性分组
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-10 04:05:29
  */
 public interface AttrGroupService extends IService<AttrGroup> {

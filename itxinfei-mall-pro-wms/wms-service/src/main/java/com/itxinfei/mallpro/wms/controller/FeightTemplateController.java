@@ -13,7 +13,7 @@ import java.util.Arrays;
 
 /**
  * 运费模板
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 15:49:45
  */
 

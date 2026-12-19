@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 首页轮播广告
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 public interface HomeAdvService extends IService<HomeAdv> {

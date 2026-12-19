@@ -10,7 +10,7 @@ import java.util.Map;
 /**
  * 商品满减信息
  *
- * @author leifengyang
+ * @author itxinfei
  * @email leifengyang@gmail.com
  * @date 2019-10-08 09:36:40
  */

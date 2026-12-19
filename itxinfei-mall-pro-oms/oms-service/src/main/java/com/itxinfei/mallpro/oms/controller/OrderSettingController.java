@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.oms.service.OrderSettingService;
 
 /**
  * 订单配置信息
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-30 10:17:57
  */
 

@@ -9,7 +9,7 @@ import org.springframework.security.web.SecurityFilterChain;
 /**
  * 放行全部请求（内部服务，安全由网关统一把关）
  *
- * @author jiangli
+ * @author itxinfei
  */
 @Configuration
 public class SecurityConfig {

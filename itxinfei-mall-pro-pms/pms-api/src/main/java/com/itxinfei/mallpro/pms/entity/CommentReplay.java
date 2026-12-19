@@ -8,7 +8,7 @@ import lombok.Data;
 
 /**
  * 商品评价回复关系
- * @author jiangli
+ * @author itxinfei
  * @since 2020-01-10 04:05:29
  */
 

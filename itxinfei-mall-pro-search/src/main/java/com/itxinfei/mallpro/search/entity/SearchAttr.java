@@ -5,7 +5,7 @@ import org.springframework.data.elasticsearch.annotations.Field;
 import org.springframework.data.elasticsearch.annotations.FieldType;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/13 20:57
  */
 @Data

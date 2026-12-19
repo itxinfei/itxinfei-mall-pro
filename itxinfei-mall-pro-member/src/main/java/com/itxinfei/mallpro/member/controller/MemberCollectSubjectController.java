@@ -18,7 +18,7 @@ import com.itxinfei.mallpro.common.utils.R;
 /**
  * 会员收藏的专题活动
  *
- * @author leifengyang
+ * @author itxinfei
  * @email leifengyang@gmail.com
  * @date 2019-10-08 09:47:05
  */

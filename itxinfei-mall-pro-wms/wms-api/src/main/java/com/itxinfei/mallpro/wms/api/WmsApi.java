@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/30 18:24
  */
 public interface WmsApi {

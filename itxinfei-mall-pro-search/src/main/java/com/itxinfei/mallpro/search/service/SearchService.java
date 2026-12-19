@@ -29,7 +29,7 @@ import java.util.stream.Collectors;
  * Boot 4 起 Elasticsearch 使用官方 java client（co.elastic.clients），
  * 原 RestHighLevelClient 已下线，这里改为官方 client + 原生 DSL。
  *
- * @author jiangli
+ * @author itxinfei
  */
 @Service
 public class SearchService {

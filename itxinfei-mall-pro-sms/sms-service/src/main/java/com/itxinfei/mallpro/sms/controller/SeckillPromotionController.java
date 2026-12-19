@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.sms.service.SeckillPromotionService;
 
 /**
  * 秒杀活动
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-11 18:31:30
  */
 

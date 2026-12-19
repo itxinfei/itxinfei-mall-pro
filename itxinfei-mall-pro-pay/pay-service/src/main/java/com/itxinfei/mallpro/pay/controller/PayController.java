@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/2/1 12:28
  */
 @RestController

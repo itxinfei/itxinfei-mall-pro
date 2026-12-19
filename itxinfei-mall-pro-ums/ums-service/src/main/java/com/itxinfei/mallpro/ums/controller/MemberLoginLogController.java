@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.ums.service.MemberLoginLogService;
 
 /**
  * 会员登录记录
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-27 19:50:04
  */
 

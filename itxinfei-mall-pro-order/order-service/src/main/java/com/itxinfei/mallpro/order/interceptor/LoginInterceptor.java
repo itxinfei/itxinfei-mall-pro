@@ -17,7 +17,7 @@ import java.util.UUID;
 /**
  * 统一获取登录状态
  *
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/29 12:58
  * 1.定义login拦截器
  * 2.注册自定义拦截器

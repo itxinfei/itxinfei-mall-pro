@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/27 19:55
  */
 @SpringBootApplication

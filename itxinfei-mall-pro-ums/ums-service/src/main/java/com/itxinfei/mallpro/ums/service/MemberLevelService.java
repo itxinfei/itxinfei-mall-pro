@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 会员等级
  *
- * @author jiangli
+ * @author itxinfei
  * @since  2020-01-27 19:50:04
  */
 public interface MemberLevelService extends IService<MemberLevel> {

@@ -19,7 +19,7 @@ import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 /**
- * @author jiangli
+ * @author itxinfei
  * @since 2020/1/25 19:47
  */
 @Component
