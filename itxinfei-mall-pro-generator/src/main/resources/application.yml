@@ -5,8 +5,8 @@ server:
 spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
-    #MySQL配置
-    driverClassName: com.mysql.jdbc.Driver
+    #MySQL配置，驱动类为 mysql-connector-j 8.x/9.x 的新版驱动
+    driverClassName: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://127.0.0.1:3306/guli_oms?useUnicode=true&characterEncoding=UTF-8&useSSL=false
     username: root
     password: 123456

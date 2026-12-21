@@ -5,7 +5,8 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.0.6.RELEASE</version>
+        <version>4.0.10</version>
+        <relativePath/>
     </parent>
 
     <groupId>com.itxinfei</groupId>
@@ -19,18 +20,17 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <java.version>1.8</java.version>
-        <mybatis.spring.boot.version>1.3.0</mybatis.spring.boot.version>
-        <druid.version>1.0.28</druid.version>
+        <java.version>25</java.version>
+        <mybatis.spring.boot.version>3.0.4</mybatis.spring.boot.version>
+        <druid.version>1.2.25</druid.version>
         <commons.lang.version>2.6</commons.lang.version>
         <commons.io.version>2.5</commons.io.version>
         <commons.configuration.version>1.10</commons.configuration.version>
-        <fastjson.version>1.2.45</fastjson.version>
+        <!-- fastjson2 兼容包：替代 fastjson 1.x（1.x 有 autoType 反序列化风险），包名不变 -->
+        <fastjson.version>2.0.66</fastjson.version>
         <velocity.version>1.7</velocity.version>
-        <pagehelper.spring.boot.version>1.2.5</pagehelper.spring.boot.version>
-        <mysql.version>5.1.38</mysql.version>
-        <mssql.version>4.0</mssql.version>
-        <oracle.version>11.2.0.3</oracle.version>
+        <!-- 规范定版：PageHelper 只用纯库 6.x，不用 boot-starter（无 6.x，会拉回 5.x 与 MP 分页冲突） -->
+        <pagehelper.version>6.1.1</pagehelper.version>
     </properties>
 
     <dependencies>
@@ -76,6 +76,7 @@
         <dependency>
             <groupId>com.alibaba</groupId>
             <artifactId>fastjson</artifactId>
+            <version>${fastjson.version}</version>
         </dependency>
         <dependency>
             <artifactId>velocity</artifactId>
@@ -84,27 +85,29 @@
         </dependency>
         <dependency>
             <groupId>com.github.pagehelper</groupId>
-            <artifactId>pagehelper-spring-boot-starter</artifactId>
-            <version>${pagehelper.spring.boot.version}</version>
+            <artifactId>pagehelper</artifactId>
+            <version>${pagehelper.version}</version>
         </dependency>
-        <!-- mysql驱动 -->
+        <!-- mysql驱动：版本由 Spring Boot 父 POM 统一管理，由 5.1.38 升级为 mysql-connector-j -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
         </dependency>
-        <!-- oracle驱动 -->
-        <dependency>
-            <groupId>com.oracle</groupId>
-            <artifactId>ojdbc6</artifactId>
-            <version>${oracle.version}</version>
-        </dependency>
-        <!-- sqlserver驱动 -->
-        <dependency>
-            <groupId>com.microsoft.sqlserver</groupId>
-            <artifactId>sqljdbc4</artifactId>
-            <version>${mssql.version}</version>
-        </dependency>
-        <!-- postgresql驱动 -->
+        <!-- oracle驱动：ojdbc6 已 EOL 且未发布到 Maven 中央仓库，无法解析，注释保留。
+             如需连接 Oracle，请按部署环境自行引入 com.oracle.database.jdbc:ojdbc11 -->
+        <!--        <dependency>-->
+        <!--            <groupId>com.oracle</groupId>-->
+        <!--            <artifactId>ojdbc6</artifactId>-->
+        <!--            <version>11.2.0.3</version>-->
+        <!--        </dependency>-->
+        <!-- sqlserver驱动：sqljdbc4 已 EOL 且未发布到 Maven 中央仓库，无法解析，注释保留。
+             如需连接 SQL Server，请按部署环境引入 com.microsoft.sqlserver:mssql-jdbc -->
+        <!--        <dependency>-->
+        <!--            <groupId>com.microsoft.sqlserver</groupId>-->
+        <!--            <artifactId>sqljdbc4</artifactId>-->
+        <!--            <version>4.0</version>-->
+        <!--        </dependency>-->
+        <!-- postgresql驱动：版本由 Spring Boot 父 POM 统一管理 -->
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
@@ -117,6 +120,31 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <!-- 工具链门禁：锁定 Maven ≥3.9、JDK ≥25，绑 validate 阶段执行 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.6.3</version>
+                <executions>
+                    <execution>
+                        <id>enforce-toolchain</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireMavenVersion>
+                                    <version>[3.9,)</version>
+                                </requireMavenVersion>
+                                <requireJavaVersion>
+                                    <version>[25,)</version>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 
@@ -124,7 +152,7 @@
         <repository>
             <id>public</id>
             <name>aliyun nexus</name>
-            <url>http://maven.aliyun.com/nexus/content/groups/public/</url>
+            <url>https://maven.aliyun.com/repository/public</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
@@ -134,7 +162,7 @@
         <pluginRepository>
             <id>public</id>
             <name>aliyun nexus</name>
-            <url>http://maven.aliyun.com/nexus/content/groups/public/</url>
+            <url>https://maven.aliyun.com/repository/public</url>
             <releases>
                 <enabled>true</enabled>
             </releases>
