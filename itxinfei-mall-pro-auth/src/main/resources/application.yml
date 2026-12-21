@@ -21,6 +21,6 @@ gmall:
   jwt:
     pubKeyPath: rsa.pub # 公钥地址
     priKeyPath: rsa.pri # 私钥地址
-    secret: sf3423jsdf#3$@FDS32
+    secret: ${GMALL_JWT_SECRET:please-change-me}
     expire: 180 # 过期时间,单位分钟
     cookieName: GMALL_TOKEN
