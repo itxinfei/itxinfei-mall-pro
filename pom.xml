@@ -163,11 +163,11 @@
                 <version>${shiro.version}</version>
                 <classifier>jakarta</classifier>
             </dependency>
-            <!-- fastjson 1.x API 兼容包 -->
+            <!-- fastjson2 兼容包：替代 fastjson 1.x，包名不变（规范定版 2.0.66） -->
             <dependency>
                 <groupId>com.alibaba</groupId>
                 <artifactId>fastjson</artifactId>
-                <version>2.0.58</version>
+                <version>2.0.66</version>
             </dependency>
             <!-- httpclient 4.x（Boot BOM 不覆盖） -->
             <dependency>
