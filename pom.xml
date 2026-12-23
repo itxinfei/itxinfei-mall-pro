@@ -53,7 +53,7 @@
         <mybatisplus.version>3.5.18.1</mybatisplus.version>
         <aliyun-sdk-oss.version>3.18.5</aliyun-sdk-oss.version>
         <lombok.version>1.18.48</lombok.version>
-        <hutool.version>5.0.7</hutool.version>
+        <hutool.version>5.8.48</hutool.version>
         <druid.version>1.2.28</druid.version>
         <joda.time.version>2.9.9</joda.time.version>
         <shiro.version>2.2.1</shiro.version>
