@@ -520,7 +520,7 @@ color:#e1251b
   border-top: 0;
   z-index: 9999;
   letter-spacing: 0;
-  font-family: "Microsoft Yahei";
+  font-family: 'Noto Sans SC', Microsoft Yahei;
 }
 .sort .all-sort-list2 .item h3 {
   line-height: 30px;
@@ -573,7 +573,7 @@ color:#e1251b
   font-size: 20px;
   line-height: 20px;
   text-align: center;
-  font-family: "Microsoft Yahei";
+  font-family: 'Noto Sans SC', Microsoft Yahei;
   background: rgba(0, 0, 0, 0.6);
   background-color: transparent\9;
   filter: progid:DXImageTransform.Microsoft.Gradient(GradientType=1, startColorstr='#60000000', endColorstr='#60000000');
@@ -707,7 +707,7 @@ color:#e1251b
   height: 40px;
   line-height: 40px;
   background: #eceaea none repeat scroll 0 0;
-  font-family: "microsoft yahei";
+  font-family: 'Noto Sans SC', microsoft yahei;
   font-weight: 400;
   margin: 0;
   padding: 0;
@@ -12878,7 +12878,7 @@ input[type="submit"].btn.btn-mini {
   *border-right-width: 2px;
   *border-bottom-width: 2px;
   color: #333;
-  font-family: "Helvetica Neue", Helvetica, 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans SC', "Helvetica Neue", Helvetica, sans-serif;
   font-size: 13px;
   line-height: 18px;
 }
@@ -13060,7 +13060,7 @@ input[type="submit"].btn.btn-mini {
   *border-right-width: 2px;
   *border-bottom-width: 2px;
   color: #333;
-  font-family: "Helvetica Neue", Helvetica, 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans SC', "Helvetica Neue", Helvetica, sans-serif;
   font-size: 13px;
   line-height: 18px;
 }
@@ -13404,7 +13404,7 @@ https://github.com/yui/pure/blob/master/LICENSE.md
   *letter-spacing: normal;
   *word-spacing: -0.43em;
   text-rendering: optimizespeed;
-  font-family: FreeSans, Arimo, "Droid Sans", Helvetica, 'Noto Sans SC', sans-serif;
+  font-family: 'Noto Sans SC', FreeSans, Arimo, "Droid Sans", Helvetica, sans-serif;
   display: -webkit-flex;
   -webkit-flex-flow: row wrap;
   display: -ms-flexbox;
