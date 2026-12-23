@@ -2244,7 +2244,7 @@ textarea {
 }
 body {
   margin: 0;
-  font-family: 'Noto Sans SC', "Hiragino Sans GB", "Microsoft Yahei", sans-serif,
+  font-family: 'Noto Sans SC', "Hiragino Sans GB", "Microsoft Yahei",
     sans-serif;
   font-size: 12px;
   line-height: 18px;
@@ -8581,7 +8581,7 @@ input[type="submit"].btn.btn-mini {
 .sui-navbar .navbar-search .search-query {
   margin-bottom: 0;
   padding: 4px 14px;
-  font-family: 'Noto Sans SC', "Hiragino Sans GB", "Microsoft Yahei", sans-serif,
+  font-family: 'Noto Sans SC', "Hiragino Sans GB", "Microsoft Yahei",
     sans-serif;
   font-size: 13px;
   font-weight: 400;
