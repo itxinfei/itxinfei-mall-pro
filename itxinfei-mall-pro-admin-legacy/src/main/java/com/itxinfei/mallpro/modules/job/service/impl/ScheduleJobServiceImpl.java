@@ -18,7 +18,7 @@ import com.itxinfei.mallpro.modules.job.dao.ScheduleJobDao;
 import com.itxinfei.mallpro.modules.job.entity.ScheduleJobEntity;
 import com.itxinfei.mallpro.modules.job.service.ScheduleJobService;
 import com.itxinfei.mallpro.modules.job.utils.ScheduleUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.quartz.CronTrigger;
 import org.quartz.Scheduler;
 import org.springframework.beans.factory.annotation.Autowired;

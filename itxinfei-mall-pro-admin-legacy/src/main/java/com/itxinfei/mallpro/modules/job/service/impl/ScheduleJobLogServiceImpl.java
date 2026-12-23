@@ -16,7 +16,7 @@ import com.itxinfei.mallpro.common.utils.Query;
 import com.itxinfei.mallpro.modules.job.dao.ScheduleJobLogDao;
 import com.itxinfei.mallpro.modules.job.entity.ScheduleJobLogEntity;
 import com.itxinfei.mallpro.modules.job.service.ScheduleJobLogService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;

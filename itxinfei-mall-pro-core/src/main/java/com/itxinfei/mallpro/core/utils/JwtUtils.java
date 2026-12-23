@@ -35,7 +35,7 @@ public class JwtUtils {
      * @throws Exception
      */
     private static Jws<Claims> parserToken(String token, PublicKey key) {
-        return Jwts.parser().setSigningKey(key).parseClaimsJws(token);
+        return Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
     }
 
     /**

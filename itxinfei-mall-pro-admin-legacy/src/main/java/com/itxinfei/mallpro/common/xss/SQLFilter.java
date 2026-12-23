@@ -9,7 +9,7 @@
 package com.itxinfei.mallpro.common.xss;
 
 import com.itxinfei.mallpro.common.exception.RRException;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * SQL过滤

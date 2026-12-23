@@ -16,7 +16,7 @@ import com.itxinfei.mallpro.common.utils.DateUtils;
 import com.itxinfei.mallpro.modules.sys.dao.SysCaptchaDao;
 import com.itxinfei.mallpro.modules.sys.entity.SysCaptchaEntity;
 import com.itxinfei.mallpro.modules.sys.service.SysCaptchaService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 

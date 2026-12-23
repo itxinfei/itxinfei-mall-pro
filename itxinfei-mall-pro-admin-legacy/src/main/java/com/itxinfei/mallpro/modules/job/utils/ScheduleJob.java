@@ -12,7 +12,7 @@ import com.itxinfei.mallpro.common.utils.SpringContextUtils;
 import com.itxinfei.mallpro.modules.job.entity.ScheduleJobEntity;
 import com.itxinfei.mallpro.modules.job.entity.ScheduleJobLogEntity;
 import com.itxinfei.mallpro.modules.job.service.ScheduleJobLogService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.quartz.JobExecutionContext;
 import org.quartz.JobExecutionException;
 import org.slf4j.Logger;

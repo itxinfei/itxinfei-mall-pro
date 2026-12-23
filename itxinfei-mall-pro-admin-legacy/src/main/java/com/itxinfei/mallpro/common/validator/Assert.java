@@ -9,7 +9,7 @@
 package com.itxinfei.mallpro.common.validator;
 
 import com.itxinfei.mallpro.common.exception.RRException;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * 数据校验

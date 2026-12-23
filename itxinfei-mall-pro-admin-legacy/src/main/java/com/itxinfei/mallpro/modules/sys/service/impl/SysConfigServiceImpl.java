@@ -19,7 +19,7 @@ import com.itxinfei.mallpro.modules.sys.dao.SysConfigDao;
 import com.itxinfei.mallpro.modules.sys.entity.SysConfigEntity;
 import com.itxinfei.mallpro.modules.sys.redis.SysConfigRedis;
 import com.itxinfei.mallpro.modules.sys.service.SysConfigService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

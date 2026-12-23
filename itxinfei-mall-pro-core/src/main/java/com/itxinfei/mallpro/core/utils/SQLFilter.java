@@ -1,7 +1,7 @@
 package com.itxinfei.mallpro.core.utils;
 
 import com.itxinfei.mallpro.core.exception.RRException;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 /**
  * SQL过滤

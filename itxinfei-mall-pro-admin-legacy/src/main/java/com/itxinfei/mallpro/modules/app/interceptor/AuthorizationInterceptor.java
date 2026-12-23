@@ -15,7 +15,7 @@ import com.itxinfei.mallpro.modules.sys.entity.SysUserEntity;
 import com.itxinfei.mallpro.modules.sys.service.SysUserService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;

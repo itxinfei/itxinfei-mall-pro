@@ -20,7 +20,7 @@ import com.itxinfei.mallpro.modules.sys.entity.SysUserEntity;
 import com.itxinfei.mallpro.modules.sys.form.PasswordForm;
 import com.itxinfei.mallpro.modules.sys.service.SysUserRoleService;
 import com.itxinfei.mallpro.modules.sys.service.SysUserService;
-import org.apache.commons.lang.ArrayUtils;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.codec.digest.DigestUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

@@ -9,7 +9,7 @@
 package com.itxinfei.mallpro.modules.oss.cloud;
 
 import com.itxinfei.mallpro.common.utils.DateUtils;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import java.io.InputStream;
 import java.util.Date;

@@ -23,8 +23,7 @@
         <java.version>25</java.version>
         <mybatis.spring.boot.version>3.0.4</mybatis.spring.boot.version>
         <druid.version>1.2.25</druid.version>
-        <commons.lang.version>2.6</commons.lang.version>
-        <commons.io.version>2.5</commons.io.version>
+        <commons.io.version>2.22.0</commons.io.version>
         <commons.configuration.version>1.10</commons.configuration.version>
         <!-- fastjson2 兼容包：替代 fastjson 1.x（1.x 有 autoType 反序列化风险），包名不变 -->
         <fastjson.version>2.0.66</fastjson.version>
@@ -59,9 +58,9 @@
             <version>${druid.version}</version>
         </dependency>
         <dependency>
-            <groupId>commons-lang</groupId>
-            <artifactId>commons-lang</artifactId>
-            <version>${commons.lang.version}</version>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.21.0</version>
         </dependency>
         <dependency>
             <groupId>commons-io</groupId>

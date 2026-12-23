@@ -16,7 +16,7 @@ import com.itxinfei.mallpro.common.utils.Query;
 import com.itxinfei.mallpro.modules.sys.dao.SysLogDao;
 import com.itxinfei.mallpro.modules.sys.entity.SysLogEntity;
 import com.itxinfei.mallpro.modules.sys.service.SysLogService;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
