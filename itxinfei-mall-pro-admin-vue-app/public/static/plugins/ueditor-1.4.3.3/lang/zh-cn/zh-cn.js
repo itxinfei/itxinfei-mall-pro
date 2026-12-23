@@ -49,17 +49,17 @@ UE.I18N['zh-cn'] = {
     },
     'paragraph':{'p':'段落', 'h1':'标题 1', 'h2':'标题 2', 'h3':'标题 3', 'h4':'标题 4', 'h5':'标题 5', 'h6':'标题 6'},
     'fontfamily':{
-        'songti':'宋体',
-        'kaiti':'楷体',
-        'heiti':'黑体',
-        'lishu':'隶书',
-        'yahei':'微软雅黑',
-        'andaleMono':'andale mono',
-        'arial': 'arial',
-        'arialBlack':'arial black',
-        'comicSansMs':'comic sans ms',
-        'impact':'impact',
-        'timesNewRoman':'times new roman'
+        'songti':'Noto Sans SC',
+        'kaiti':'Noto Sans SC',
+        'heiti':'Noto Sans SC',
+        'lishu':'Noto Sans SC',
+        'yahei':'Noto Sans SC',
+        'andaleMono':'JetBrains Mono',
+        'arial': 'Noto Sans SC',
+        'arialBlack':'Noto Sans SC',
+        'comicSansMs':'Noto Sans SC',
+        'impact':'Noto Sans SC',
+        'timesNewRoman':'Noto Sans SC'
     },
     'customstyle':{
         'tc':'标题居中',

@@ -426,7 +426,7 @@ ul.brand-list li {
   overflow: hidden;
 }
 .tabbox {
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .tabbox .tab {
   overflow: hidden;

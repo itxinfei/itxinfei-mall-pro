@@ -21,7 +21,7 @@ a {
 .registerArea {
   margin: 15px 0;
   border: 1px solid #dfdfdf;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .registerArea h3 {
   background: #ececec;
@@ -61,7 +61,7 @@ h3 .go a{
 }
 #submit {
   padding: 5px 80px;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
   background-color: #e1251b;
 }
 .reg {
@@ -77,7 +77,7 @@ h3 .go a{
   padding: 6px;
   border-radius: 0;
   font-size: 16px;
-  font-family: 微软雅黑;
+  font-family: Noto Sans SC;
   word-spacing: 4px;
 }
 .copyright {

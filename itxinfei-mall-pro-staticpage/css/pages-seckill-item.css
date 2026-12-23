@@ -15,7 +15,7 @@ a {
 }
 #item {
   margin: 15px 0;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .preview-wrap {
   width: 400px;
@@ -41,7 +41,7 @@ em {
   margin: 5px 0 15px;
 }
 .itemInfo-wrap {
-  font-family: "宋体";
+  font-family: 'Noto Sans SC';
 }
 .summary-wrap .price {
   color: #c81623;
@@ -68,7 +68,7 @@ em {
   font-weight: 700;
   font-size: 16px;
   color: #333;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .news {
   padding-left: 10px;
@@ -219,7 +219,7 @@ ul.btn-choose li .btn-xlarge .addshopcar {
   background: #e1251b;
   border: 1px solid #e1251b;
   font-size: 16px;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
   color: #fff;
 }
 ul.btn-choose li .btn-xlarge {
@@ -352,7 +352,7 @@ ul.goods-intro li {
 .like-list ul li .price,
 .like-list ul li .commit {
   padding-left: 15px;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .list-wrap .price {
   font-size: 16px;

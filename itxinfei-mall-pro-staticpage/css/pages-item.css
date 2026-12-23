@@ -19,7 +19,7 @@ a {
 
 #item {
     margin: 15px 0;
-    font-family: "微软雅黑"
+    font-family: 'Noto Sans SC'
 }
 .preview-wrap {
     width: 400px
@@ -52,7 +52,7 @@ em {
 }
 
 .itemInfo-wrap {
-    font-family: "宋体"
+    font-family: 'Noto Sans SC'
 }
 
 .summary-wrap .price {
@@ -238,7 +238,7 @@ ul.btn-choose li .btn-xlarge .addshopcar {
     padding: 10px 25px;
     background: #77b72c;
     font-size: 16px;
-    font-family: 微软雅黑
+    font-family: Noto Sans SC
 }
 
 ul.btn-choose li .btn-xlarge {
@@ -402,7 +402,7 @@ ul.goods-intro li {
 .like-list ul li .price,
 .like-list ul li .commit {
     padding-left: 15px;
-    font-family: "微软雅黑"
+    font-family: 'Noto Sans SC'
 }
 
 .list-wrap .price {

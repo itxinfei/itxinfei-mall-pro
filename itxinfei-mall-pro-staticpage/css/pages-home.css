@@ -45,7 +45,7 @@ dd {
 .u-name,
 .u-rank {
   text-align: center;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .u-safe,
 .u-medal {
@@ -277,7 +277,7 @@ dd {
 .sui-nav.nav-tabs > li > a {
   border: 0;
   padding: 10px 20px;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .sui-nav.nav-tabs > .active > a {
   background-color: #e1251b;
@@ -298,7 +298,7 @@ dd {
   padding-bottom: 10px;
 }
 .list-wrap .price {
-  font: 16px "微软雅黑";
+  font: 16px 'Noto Sans SC';
   color: #e4393c;
 }
 .like-list ul li .list-wrap {

@@ -65,7 +65,7 @@ public class SysCaptchaServiceImpl extends ServiceImpl<SysCaptchaDao, SysCaptcha
                        random.nextInt(WIDTH), random.nextInt(HEIGHT));
         }
 
-        g.setFont(new Font("Arial", Font.BOLD, 28));
+        g.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 28));
         for (int i = 0; i < code.length(); i++) {
             g.setColor(new Color(20 + random.nextInt(120), 20 + random.nextInt(120), 20 + random.nextInt(120)));
             g.drawString(String.valueOf(code.charAt(i)), 14 + i * 26, 30 + random.nextInt(6) - 3);

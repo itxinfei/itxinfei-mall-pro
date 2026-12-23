@@ -159,7 +159,7 @@ dd {
   padding-bottom: 10px;
 }
 .list-wrap .price {
-  font: 16px "微软雅黑";
+  font: 16px 'Noto Sans SC';
   color: #e4393c;
 }
 .like-list ul li .list-wrap {

@@ -22,7 +22,7 @@ a {
   height: 75px;
 }
 .logo .title {
-  font: 19px "微软雅黑";
+  font: 19px 'Noto Sans SC';
   position: absolute;
   top: 24px;
   left: 190px;
@@ -31,7 +31,7 @@ a {
   padding: 25px;
   margin: 20px 0;
   border: 1px solid #ddd;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .paysuccess .success {
   width: 500px;

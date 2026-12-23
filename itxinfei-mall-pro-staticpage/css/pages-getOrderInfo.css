@@ -23,7 +23,7 @@ a {
   height: 75px;
 }
 .logo .title {
-  font: 19px "微软雅黑";
+  font: 19px 'Noto Sans SC';
   position: absolute;
   top: 24px;
   left: 190px;
@@ -43,7 +43,7 @@ a {
 .checkout-steps {
   border: 1px solid #ddd;
   padding: 25px;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .step-tit {
   line-height: 36px;
@@ -66,7 +66,7 @@ a {
   margin-top: 20px;
 }
 .price {
-  font: 14px "微软雅黑";
+  font: 14px 'Noto Sans SC';
   font-weight: 700;
   color: #e12228;
 }
@@ -205,7 +205,7 @@ ul.send-detail li {
   width: 160px;
 }
 .list em {
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .trade {
   padding: 10px;
@@ -221,7 +221,7 @@ ul.send-detail li {
   padding: 15px 45px;
   float: right;
   margin: 0 0 10px;
-  font: 18px "微软雅黑";
+  font: 18px 'Noto Sans SC';
   font-weight: 700;
   border-radius: 0;
   background-color: #e1251b;

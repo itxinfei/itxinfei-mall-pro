@@ -15,7 +15,7 @@ a {
   height: 75px;
 }
 .logo .title {
-  font: 19px "微软雅黑";
+  font: 19px 'Noto Sans SC';
   position: absolute;
   top: 24px;
   left: 190px;
@@ -25,7 +25,7 @@ a {
   margin: 20px 0;
   overflow: hidden;
   border: 1px solid #ddd;
-  font-family: "微软雅黑";
+  font-family: 'Noto Sans SC';
 }
 .payfail .btn-danger {
   border: 1px solid #ea4a36;
