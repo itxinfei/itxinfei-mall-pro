@@ -26,6 +26,6 @@ feign:
 
 gmall:
   jwt:
-    pubKeyPath: rsa.pub # 公钥地址
+    pubKeyPath: ${GMALL_RSA_KEY_DIR:${user.home}/.itxinfei/mall-pro/rsa}/rsa.pub # 公钥地址（与 auth 共用同一目录）
     cookieName: GMALL_TOKEN # cookie的名称
     userKey: user-key

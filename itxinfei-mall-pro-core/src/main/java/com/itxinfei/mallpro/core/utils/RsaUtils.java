@@ -86,6 +86,10 @@ public class RsaUtils {
 
     private static void writeFile(String destPath, byte[] bytes) throws IOException {
         File dest = new File(destPath);
+        File parent = dest.getParentFile();
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs();
+        }
         if (!dest.exists()) {
             dest.createNewFile();
         }

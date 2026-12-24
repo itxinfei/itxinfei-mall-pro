@@ -142,9 +142,10 @@ itxinfei-mall-pro/
 ├── itxinfei-mall-pro-admin-vue-app/  Vue 3 运营后台（包名 itxinfei-mall-pro-admin）
 ├── sql/                            6 个建库脚本（纯 DDL，约 82 表，无种子数据）
 ├── docs/                           演示站、截图、商业方案、架构图与品牌素材
-├── rsa.pri / rsa.pub               演示用 RSA 密钥对（生产必须更换）
 └── .github/workflows/              ci.yml（后端编译）+ deploy-cf-pages.yml（演示部署）
 ```
+
+> RSA 密钥对不入库：auth 首次启动时在 `GMALL_RSA_KEY_DIR`（默认 `${user.home}/.itxinfei/mall-pro/rsa`）自动生成 `rsa.pub` / `rsa.pri`，cart、order、gateway 复用同目录公钥。容器部署把该目录挂成卷，避免每次重启重新生成导致已签发 token 失效。
 
 - **请求链路**：前端 / 客户端请求经 `gateway` 统一入口，由 `auth` 完成认证，再通过 OpenFeign 调用商品、订单、支付、仓储等领域服务；Nacos 负责服务注册与配置下发。
 - **数据与中间件**：MySQL 存储业务数据（多库对应 admin / oms / pms / sms / ums / wms），Redis 承担缓存，Elasticsearch 支撑商品搜索，RabbitMQ 用于异步消息（如订单、库存、短信），Seata 用于分布式事务一致性。
@@ -232,7 +233,7 @@ npm run build      # 生产构建
 - **配置中心地址需替换**：部分 `bootstrap.yml` 指向公网教学 Nacos `47.94.207.39:8848` 与示例 namespace，本地 / 内网部署必须替换为自有 Nacos，并核对配置 dataId、group 与命名空间；请勿在公网教学环境存放真实密钥。
 - **CI 配置存在升级残留（如实说明）**：`.github/workflows/ci.yml` 仍使用 `setup-java` **JDK 8**，其注释称「仍是 Boot 2.1.6.RELEASE / JDK 8、前端为 Vue2 老栈」，这与当前根 POM 的 Boot 4.0.10 / JDK 25、前端 package.json 的 Vue 3.5.46 实测不一致；该 CI 需在部署 / 升级窗口同步更新。本文所述「编译通过」指 2026-12-19 本机 JDK 25 下 `mvn -DskipTests compile` **EXIT=0**，**不代表 GitHub Actions 上的 CI 已绿灯**。
 - **legacy 模块为历史保留**：`itxinfei-mall-pro-admin-legacy` 与 `itxinfei-mall-pro-generator-legacy`（`io.renren` 包名、Boot 2 时代实现）仅作历史参考，不在当前主服务链路中，不建议在新功能中基于其开发。
-- **演示密钥需更换**：根目录 `rsa.pri` / `rsa.pub` 为演示用 RSA 密钥对，生产环境必须更换为自有密钥，且不得将真实私钥提交到仓库。
+- **RSA 密钥对不入库**：仓库不再包含 `rsa.pri` / `rsa.pub`；auth 首次启动时在 `GMALL_RSA_KEY_DIR`（默认 `${user.home}/.itxinfei/mall-pro/rsa`）自动生成，cart、order、gateway 复用同目录公钥。生产环境应通过环境变量把该目录指向自有密钥并挂卷持久化。
 - **演示站为静态 mock**：`docs/demo/` 三端仅展示界面与交互，不连接真实微服务、不产生订单与支付；完整功能以本地启动的前后端为准。
 - **微服务资源开销大**：服务与中间件数量多，本地全量启动对内存与 CPU 要求较高，建议按业务链路按需启动，或使用容器编排与独立运行环境。
 - **无 SLA 承诺**：项目按 Apache-2.0 协议「原样」提供，不附带可用性、性能或兼容性保证；正式商用与交付请通过商业支持渠道确认。
