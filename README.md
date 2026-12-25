@@ -9,10 +9,10 @@
 
 <p align="center">
   <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/itxinfei-mall-pro/"><b>🌐 官网</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-mall-pro/demo/admin/"><b>🖥️ 运营后台</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-mall-pro/demo/app/"><b>📱 商城 App</b></a> ·
-  <a href="https://itxinfei.github.io/itxinfei-mall-pro/demo/merchant/"><b>🏪 商家端</b></a>
+  <a href="https://itxinfei-mall-pro.pages.dev/"><b>🌐 官网</b></a> ·
+  <a href="https://itxinfei-mall-pro.pages.dev/demo/admin/"><b>🖥️ 运营后台</b></a> ·
+  <a href="https://itxinfei-mall-pro.pages.dev/demo/app/"><b>📱 商城 App</b></a> ·
+  <a href="https://itxinfei-mall-pro.pages.dev/demo/merchant/"><b>🏪 商家端</b></a>
 </p>
 
 <p align="center">
@@ -113,9 +113,9 @@
 
 在线静态演示（访问码 `itxinfei`，`admin / demo123456`）：
 
-- [运营后台（GitHub Pages）](https://itxinfei.github.io/itxinfei-mall-pro/demo/admin/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/demo/admin/)
-- [商城 App（GitHub Pages）](https://itxinfei.github.io/itxinfei-mall-pro/demo/app/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/demo/app/)
-- [商家端（GitHub Pages）](https://itxinfei.github.io/itxinfei-mall-pro/demo/merchant/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/demo/merchant/)
+- [运营后台（GitHub Pages）](https://itxinfei-mall-pro.pages.dev/demo/admin/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/demo/admin/)
+- [商城 App（GitHub Pages）](https://itxinfei-mall-pro.pages.dev/demo/app/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/demo/app/)
+- [商家端（GitHub Pages）](https://itxinfei-mall-pro.pages.dev/demo/merchant/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/demo/merchant/)
 
 > 在线演示为静态 mock，不连接真实微服务、不产生订单与支付；完整界面与数据请本地启动后查看。
 
@@ -219,7 +219,7 @@ npm run build      # 生产构建
 
 ### 4. 访问在线演示（无需本地环境）
 
-打开 [GitHub Pages 演示站](https://itxinfei.github.io/itxinfei-mall-pro/) 或 [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 查看运营后台、商城 App 与商家端的静态演示；在线页面不连接真实微服务。
+打开 [GitHub Pages 演示站](https://itxinfei-mall-pro.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 查看运营后台、商城 App 与商家端的静态演示；在线页面不连接真实微服务。
 
 ### 5. 部署与编排参考
 
@@ -228,7 +228,7 @@ npm run build      # 生产构建
 
 ## 文档与资源
 
-- [项目官网（GitHub Pages）](https://itxinfei.github.io/itxinfei-mall-pro/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)
+- [项目官网（GitHub Pages）](https://itxinfei-mall-pro.pages.dev/) · [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)
 - [docs/demo/](docs/demo/)：admin / app / merchant 三端静态演示站源码。
 - [docs/screenshots/](docs/screenshots/)：4 张界面截图；[docs/paid/](docs/paid/)：商业交付方案。
 - [docs/mall-pro-architecture.svg](docs/mall-pro-architecture.svg)：系统架构图。
@@ -291,7 +291,7 @@ npm run build      # 生产构建
 它们是早期基于 `io.renren` 包名的旧版运营后台与代码生成器（Boot 2 时代），仅作历史参考，不在当前主微服务链路中；新功能请基于 `com.itxinfei.mallpro.*` 主服务与 Vue 3 前端开发。
 
 **8. 在线演示怎么进？**
-访问 [GitHub Pages](https://itxinfei.github.io/itxinfei-mall-pro/) 或 [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 查看三端静态演示；在线页面不连接真实后端。
+访问 [GitHub Pages](https://itxinfei-mall-pro.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 查看三端静态演示；在线页面不连接真实后端。
 
 **9. 如何编译验证后端？**
 在仓库根目录执行 `mvn -DskipTests compile`，2026-12-19 本机 JDK 25 环境验证 EXIT=0；该结果仅代表本地编译通过，CI 状态以 GitHub Actions 实际运行为准。
