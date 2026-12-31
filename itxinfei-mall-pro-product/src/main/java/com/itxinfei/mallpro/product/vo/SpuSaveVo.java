@@ -1,6 +1,3 @@
-/**
- * Copyright 2019 bejson.com
- */
 package com.itxinfei.mallpro.product.vo;
 
 import lombok.Data;
@@ -12,7 +9,6 @@ import java.util.List;
  * Auto-generated: 2019-11-26 10:50:34
  *
  * @author itxinfei
- * @website http://www.bejson.com/java2pojo/
  */
 @Data
 public class SpuSaveVo {
