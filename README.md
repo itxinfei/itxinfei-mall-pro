@@ -76,14 +76,14 @@
 
 1. **交易主链路**：商品与库存（product / pms / item）→ 搜索（search + Elasticsearch）→ 购物车（cart）→ 订单（order / oms）→ 支付（pay，Alipay SDK 教学接入），由网关 gateway 统一入口、auth 统一认证。
 2. **履约与营销主线**：仓储与物流（ware / wms）、优惠券与短信营销（coupon / sms）、会员与用户（member / ums）、首页聚合（index）与第三方对接（third-party），通过 RabbitMQ 异步解耦、Seata 处理分布式事务。
-3. **平台支撑主线**：Nacos 注册与配置中心、OpenFeign 服务调用、Redis 缓存、SpringDoc 接口文档、JJWT 鉴权、统一运营后台（admin）与代码生成器（generator），并保留 admin-legacy / generator-legacy 两个旧版（io.renren）模块作历史参考。
+3. **平台支撑主线**：Nacos 注册与配置中心、OpenFeign 服务调用、Redis 缓存、SpringDoc 接口文档、JJWT 鉴权、统一运营后台（admin）与代码生成器（generator）。
 
 ## 关键数字
 
 以下为 2026-12-19 对当前工作区的结构统计（非压测数据）：
 
-- **后端结构**：根 POM 聚合 **21 个 Maven 模块**；约 **933 个 Java 文件**、**22 个启动类**（其中 20 个为 `com.itxinfei.mallpro.*` 主服务，2 个为 `io.renren` 旧版 legacy 启动类）、约 **132 个 Controller**。
-- **服务端口（application.yml 实测，排除 legacy）**：auth **8089**、cart **8090**、coupon **7000**、index **8087**、item **8088**、member **8000**、oms **8084**、order **8091**、pay **8092**、product **10000**、search **8086**、third-party **30000**、ums **8082**、ware **11000**、generator **80**；admin（新）、gateway、pms、sms、wms 的本地 `application.yml` 未显式声明端口，由 Nacos 配置下发，以实际启动日志为准。legacy 模块 admin-legacy 为 **8080**、generator-legacy 为 **80**。
+- **后端结构**：根 POM 聚合 **21 个 Maven 模块**；约 **780 个 Java 文件**、**20 个启动类**（均为 `com.itxinfei.mallpro.*` 主服务）、约 **132 个 Controller**（2026-12-31 删除两个 legacy 模块后的口径）。
+- **服务端口（application.yml 实测）**：auth **8089**、cart **8090**、coupon **7000**、index **8087**、item **8088**、member **8000**、oms **8084**、order **8091**、pay **8092**、product **10000**、search **8086**、third-party **30000**、ums **8082**、ware **11000**、generator **80**；admin（新）、gateway、pms、sms、wms 的本地 `application.yml` 未显式声明端口，由 Nacos 配置下发，以实际启动日志为准。
 - **前端工程**：`itxinfei-mall-pro-admin-vue-app`（package 名 `itxinfei-mall-pro-admin`）Vue **3.5.46**、Element Plus **2.14.9**、Pinia **4.1.0**、vue-router **5.6.0**、ECharts **6.1.0**、axios **1.12.0**、Vite；脚本含 `dev` / `build` / `typecheck` / `lint` / `ui:check`。
 - **数据库脚本**：`sql/` 下 **6 个建库脚本**（itxinfei_admin / oms / pms / sms / ums / wms），合计约 **82 张表的 CREATE TABLE**，**0 条 INSERT**（纯 DDL，不含种子数据）。
 - **演示与素材**：`docs/demo/` 含 **admin / app / merchant** 三端静态演示，`docs/screenshots/` 附 **4 张**截图，`docs/paid/` 附商业交付方案，`docs/mall-pro-architecture.svg` 为架构图，`docs/brand/banner.png` 为项目 Banner。
@@ -147,8 +147,6 @@ itxinfei-mall-pro/
 ├── itxinfei-mall-pro-index/        首页聚合（8087）
 ├── itxinfei-mall-pro-third-party/  第三方对接（30000）
 ├── itxinfei-mall-pro-generator/   代码生成器（80）
-├── itxinfei-mall-pro-admin-legacy/ 旧版运营后台（io.renren，8080，历史保留）
-├── itxinfei-mall-pro-generator-legacy/ 旧版代码生成器（io.renren，80，历史保留）
 ├── itxinfei-mall-pro-admin-vue-app/  Vue 3 运营后台（包名 itxinfei-mall-pro-admin）
 ├── sql/                            6 个建库脚本（纯 DDL，约 82 表，无种子数据）
 ├── docs/                           演示站、截图、商业方案、架构图与品牌素材
@@ -224,7 +222,7 @@ npm run build      # 生产构建
 ### 5. 部署与编排参考
 
 - 仓库根目录提供 [安装部署教程.md](安装部署教程.md) 与 [项目需要的软件.md](项目需要的软件.md)，可作为环境准备参考。
-- 仓内仅 `itxinfei-mall-pro-admin-legacy` 等少量模块附带 Dockerfile / docker-compose，**完整微服务编排请以实际部署手册与运行环境为准**；本仓不内置生产级全量 Compose。
+- 仓内仅 `itxinfei-mall-pro-admin-vue-app` 附带 Dockerfile，**完整微服务编排请以实际部署手册与运行环境为准**；本仓不内置生产级全量 Compose。
 
 ## 文档与资源
 
@@ -242,7 +240,7 @@ npm run build      # 生产构建
 - **数据库无种子数据**：`sql/` 下 6 个脚本仅含约 82 张表的 DDL、0 条 INSERT，首次启动需自行初始化管理员、商品、分类、库存等基础数据。
 - **配置中心地址需替换**：部分 `bootstrap.yml` 指向公网教学 Nacos `47.94.207.39:8848` 与示例 namespace，本地 / 内网部署必须替换为自有 Nacos，并核对配置 dataId、group 与命名空间；请勿在公网教学环境存放真实密钥。
 - **CI 配置存在升级残留（如实说明）**：`.github/workflows/ci.yml` 仍使用 `setup-java` **JDK 8**，其注释称「仍是 Boot 2.1.6.RELEASE / JDK 8、前端为 Vue2 老栈」，这与当前根 POM 的 Boot 4.0.10 / JDK 25、前端 package.json 的 Vue 3.5.46 实测不一致；该 CI 需在部署 / 升级窗口同步更新。本文所述「编译通过」指 2026-12-19 本机 JDK 25 下 `mvn -DskipTests compile` **EXIT=0**，**不代表 GitHub Actions 上的 CI 已绿灯**。
-- **legacy 模块为历史保留**：`itxinfei-mall-pro-admin-legacy` 与 `itxinfei-mall-pro-generator-legacy`（`io.renren` 包名、Boot 2 时代实现）仅作历史参考，不在当前主服务链路中，不建议在新功能中基于其开发。
+- **legacy 模块已移除（2026-12-31）**：原 `itxinfei-mall-pro-admin-legacy` 与 `itxinfei-mall-pro-generator-legacy`（`io.renren` 系第三方代码，Boot 2 时代实现，根 POM 从未聚合、不参与构建）已整体删除；主链路一律基于 `com.itxinfei.mallpro.*` 与 Vue 3 前端。如确需旧版参考，可从 git 历史回捞。
 - **RSA 密钥对不入库**：仓库不再包含 `rsa.pri` / `rsa.pub`；auth 首次启动时在 `GMALL_RSA_KEY_DIR`（默认 `${user.home}/.itxinfei/mall-pro/rsa`）自动生成，cart、order、gateway 复用同目录公钥。生产环境应通过环境变量把该目录指向自有密钥并挂卷持久化。
 - **演示站为静态 mock**：`docs/demo/` 三端仅展示界面与交互，不连接真实微服务、不产生订单与支付；完整功能以本地启动的前后端为准。
 - **微服务资源开销大**：服务与中间件数量多，本地全量启动对内存与 CPU 要求较高，建议按业务链路按需启动，或使用容器编排与独立运行环境。
@@ -287,8 +285,8 @@ npm run build      # 生产构建
 **6. 支付模块可以直接用于真实收款吗？**
 不建议。当前支付为教学接入 / 模拟，缺少生产级商户资质、回调验签、幂等、对账与退款闭环；真实收款应接入合规支付通道并通过统一支付接入点实现，同时遵守相关金融与支付监管要求。
 
-**7. admin-legacy / generator-legacy 是什么？**
-它们是早期基于 `io.renren` 包名的旧版运营后台与代码生成器（Boot 2 时代），仅作历史参考，不在当前主微服务链路中；新功能请基于 `com.itxinfei.mallpro.*` 主服务与 Vue 3 前端开发。
+**7. 以前有 admin-legacy / generator-legacy，现在去哪了？**
+两个旧版模块（`io.renren` 包名、Boot 2 时代）属于第三方血统且不参与构建，已于 2026-12-31 整体删除；仓库只保留 `com.itxinfei.mallpro.*` 主服务与 Vue 3 前端。需要旧版代码时从 git 历史回捞。
 
 **8. 在线演示怎么进？**
 访问 [GitHub Pages](https://itxinfei-mall-pro.pages.dev/) 或 [Cloudflare 镜像](https://itxinfei-mall-pro.pages.dev/)，输入访问码 `itxinfei`，使用 `admin / demo123456` 查看三端静态演示；在线页面不连接真实后端。

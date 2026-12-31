@@ -96,7 +96,7 @@ Versions follow the root `pom.xml`: Spring Boot 4.0.10 / JDK 25 / Spring Cloud 2
 From repository source, SQL scripts and the root POM — structure/version statistics, not load-test data:
 
 - **21 Maven modules, 934 Java files, 110 Vue pages** (`itxinfei-mall-pro-admin-vue-app`, Vue 3.5 + Element Plus 2.14 + Vite 8)
-- **10 SQL scripts**: `sql/itxinfei_*.sql` six databases (admin/oms/pms/sms/ums/wms) + `itxinfei-mall-pro-admin-legacy/db/` four-dialect scripts (mysql/oracle/postgresql/sqlserver, the same permission schema in four dialects)
+- **6 SQL scripts**: `sql/itxinfei_*.sql` six databases (admin/oms/pms/sms/ums/wms)
 - **3 demo portals**: admin / user app / merchant (`admin / demo123456`, static mock)
 - Baseline **JDK 25 / Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / SCA 2025.1.0.0 / MyBatis-Plus 3.5.18.1**
 - **4 core flows**: product listing, ordering, payment callback, after-sales refund (course flows; real chains require middleware and payment channels)
@@ -111,7 +111,7 @@ From repository source, SQL scripts and the root POM — structure/version stati
 mysql -u root -p < sql/itxinfei_admin.sql
 mysql -u root -p < sql/itxinfei_pms.sql
 mysql -u root -p < sql/itxinfei_oms.sql
-# plus itxinfei_sms / itxinfei_ums / itxinfei_wms, and itxinfei-mall-pro-admin-legacy/db/mysql.sql if using the itxinfei permission schema
+# plus itxinfei_sms / itxinfei_ums / itxinfei_wms
 ```
 
 **3. Build and start the backend** (jar names follow each module's `target/` artifact):
