@@ -1,0 +1,10 @@
+心飞商城（itxinfei-mall-pro）
+Copyright 2026 itxinfei（心飞为你飞）
+
+本产品依据 Apache License 2.0 授权，许可证全文见仓库根目录 LICENSE 文件。
+
+第三方组件（生成器模板静态资源，随源码分发）：
+
+itxinfei-mall-pro-generator/src/main/resources/static/libs/ 下的库文件为代码生成器输出演示页所用的第三方库副本：AdminLTE v2（app.js / app.min.js，MIT License，Copyright (c) Almsaeed Studio）、Bootstrap（bootstrap.min.js，MIT）、jQuery（jquery.min.js / jquery.slimscroll.min.js，MIT）、FastClick（fastclick.min.js，MIT）、Vue（vue.min.js，MIT）。各库版权归其上游作者所有；文件内附带的版权与许可文本优先适用，其原有许可不因本仓 LICENSE 而改变。
+
+本 NOTICE 仅出于归属声明目的而提供，不替代、也不修改任何第三方的许可条款。
