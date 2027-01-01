@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
 
  *
@@ -16,7 +16,7 @@ import java.util.List;
 /**
  * 分页工具类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class PageUtils implements Serializable {
 	private static final long serialVersionUID = 1L;

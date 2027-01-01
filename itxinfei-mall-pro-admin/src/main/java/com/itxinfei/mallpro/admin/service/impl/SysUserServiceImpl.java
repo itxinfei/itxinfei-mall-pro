@@ -27,7 +27,7 @@ import java.util.Map;
 /**
  * 系统用户
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service("sysUserService")
 public class SysUserServiceImpl extends ServiceImpl<SysUserDao, SysUserEntity> implements SysUserService {

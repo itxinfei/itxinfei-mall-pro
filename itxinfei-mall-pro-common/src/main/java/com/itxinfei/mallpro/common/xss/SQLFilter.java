@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
 
  *
@@ -14,7 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 /**
  * SQL过滤
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class SQLFilter {
 

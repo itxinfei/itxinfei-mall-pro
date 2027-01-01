@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.wms.entity.WareInfo;
 /**
  * 仓库信息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-11 15:49:45
  */
 public interface WareInfoService extends IService<WareInfo> {

@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 专题商品
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-11 18:31:30
  */
 public interface HomeSubjectSpuService extends IService<HomeSubjectSpu> {

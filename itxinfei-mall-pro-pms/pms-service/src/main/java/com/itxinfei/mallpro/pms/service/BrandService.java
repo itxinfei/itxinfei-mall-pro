@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.pms.entity.Brand;
 /**
  * 品牌
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-10 04:05:29
  */
 public interface BrandService extends IService<Brand> {

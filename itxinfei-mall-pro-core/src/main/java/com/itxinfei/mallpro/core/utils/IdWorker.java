@@ -20,7 +20,7 @@ import java.net.NetworkInterface;
  * <p>
  * 64位ID (42(毫秒)+5(机器ID)+5(业务编码)+12(重复累加))
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class IdWorker 
 {

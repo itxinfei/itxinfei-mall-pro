@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
  * 
  *
@@ -26,7 +26,7 @@ import java.util.zip.ZipOutputStream;
 /**
  * 代码生成器
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Service
 public class SysGeneratorService {

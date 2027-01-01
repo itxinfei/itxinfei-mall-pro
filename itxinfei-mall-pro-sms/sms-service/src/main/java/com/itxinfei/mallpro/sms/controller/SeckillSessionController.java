@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.sms.service.SeckillSessionService;
 
 /**
  * 秒杀活动场次
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-11 18:31:30
  */
 

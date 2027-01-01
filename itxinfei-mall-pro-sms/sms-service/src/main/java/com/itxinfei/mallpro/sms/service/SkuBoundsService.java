@@ -12,7 +12,7 @@ import java.util.List;
 /**
  * 商品sku积分设置
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-11 18:31:30
  */
 public interface SkuBoundsService extends IService<SkuBounds> {

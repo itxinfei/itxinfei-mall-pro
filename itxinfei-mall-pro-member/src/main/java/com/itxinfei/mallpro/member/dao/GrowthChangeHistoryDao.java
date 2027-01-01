@@ -7,7 +7,7 @@ import org.apache.ibatis.annotations.Mapper;
 /**
  * 成长值变化历史记录
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @email leifengyang@gmail.com
  * @date 2019-10-08 09:47:05
  */

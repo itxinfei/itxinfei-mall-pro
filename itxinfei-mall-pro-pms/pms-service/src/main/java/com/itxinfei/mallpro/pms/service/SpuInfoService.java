@@ -9,7 +9,7 @@ import com.itxinfei.mallpro.pms.vo.SpuInfoVO;
 /**
  * spu信息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-10 04:05:29
  */
 public interface SpuInfoService extends IService<SpuInfo> {

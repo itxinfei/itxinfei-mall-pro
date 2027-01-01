@@ -6,7 +6,7 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.ComponentScan;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020/1/30 11:00
  */
 @SpringBootApplication

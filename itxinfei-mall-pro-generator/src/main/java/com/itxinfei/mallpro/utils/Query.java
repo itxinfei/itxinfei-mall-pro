@@ -6,7 +6,7 @@ import java.util.Map;
 /**
  * 查询参数
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @email sunlightcs@gmail.com
  * @date 2017-03-14 23:15
  */

@@ -20,7 +20,7 @@ import com.itxinfei.mallpro.common.utils.R;
 /**
  * 优惠券信息
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @email leifengyang@gmail.com
  * @date 2019-10-08 09:36:40
  */

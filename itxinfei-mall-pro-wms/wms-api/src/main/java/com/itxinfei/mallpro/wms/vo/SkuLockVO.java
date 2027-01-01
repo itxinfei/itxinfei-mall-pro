@@ -3,7 +3,7 @@ package com.itxinfei.mallpro.wms.vo;
 import lombok.Data;
 
 /**
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020/1/30 17:05
  */
 @Data

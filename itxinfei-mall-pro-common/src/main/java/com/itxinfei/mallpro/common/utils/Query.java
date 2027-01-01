@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
 
  *
@@ -19,7 +19,7 @@ import java.util.Map;
 /**
  * 查询参数
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Query<T> {
 

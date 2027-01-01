@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
 
  *
@@ -16,7 +16,7 @@ import java.util.Map;
 /**
  * 返回数据
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class R extends HashMap<String, Object> {
 	private static final long serialVersionUID = 1L;

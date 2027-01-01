@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
  * 
  *
@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Primary;
 /**
  * 数据库配置
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Configuration
 public class DbConfig {

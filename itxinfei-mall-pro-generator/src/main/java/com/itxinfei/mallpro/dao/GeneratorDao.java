@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  * <p>
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -22,7 +22,7 @@ import java.util.Map;
 /**
  * 数据库接口
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2018-07-24
  */
 public interface GeneratorDao {

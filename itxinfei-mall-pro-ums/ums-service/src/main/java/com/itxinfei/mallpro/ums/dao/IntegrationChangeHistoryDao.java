@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * 积分变化历史记录
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-27 19:50:04
  */
 @Mapper

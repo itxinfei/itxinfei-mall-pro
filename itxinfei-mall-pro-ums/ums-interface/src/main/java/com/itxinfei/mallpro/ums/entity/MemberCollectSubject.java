@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 /**
  * 会员收藏的专题活动
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-27 19:50:04
  */
 

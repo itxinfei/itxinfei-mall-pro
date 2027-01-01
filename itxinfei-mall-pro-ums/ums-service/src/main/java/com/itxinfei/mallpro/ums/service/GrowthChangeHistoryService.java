@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 成长值变化历史记录
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-27 19:50:04
  */
 public interface GrowthChangeHistoryService extends IService<GrowthChangeHistory> {

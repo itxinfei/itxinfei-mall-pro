@@ -14,7 +14,7 @@ import jakarta.servlet.http.HttpServletResponse;
 /**
  * 异常处理器
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @email sunlightcs@gmail.com
  * @date 2016年10月27日 下午10:16:19
  */

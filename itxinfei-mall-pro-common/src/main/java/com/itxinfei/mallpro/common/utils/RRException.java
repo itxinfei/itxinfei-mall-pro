@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
 
  *
@@ -11,7 +11,7 @@ package com.itxinfei.mallpro.common.utils;
 /**
  * 自定义异常
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class RRException extends RuntimeException {
 	private static final long serialVersionUID = 1L;

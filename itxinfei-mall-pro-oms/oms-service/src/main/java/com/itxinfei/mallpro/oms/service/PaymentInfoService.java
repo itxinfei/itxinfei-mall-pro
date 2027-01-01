@@ -8,7 +8,7 @@ import com.itxinfei.mallpro.core.bean.QueryCondition;
 /**
  * 支付信息表
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-30 10:17:57
  */
 public interface PaymentInfoService extends IService<PaymentInfo> {

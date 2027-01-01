@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 商品三级分类
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-10 04:05:29
  */
 public interface CategoryService extends IService<Category> {

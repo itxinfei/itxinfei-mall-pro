@@ -11,7 +11,7 @@ import java.util.List;
 /**
  * 商品库存
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since 2020-01-11 15:49:45
  */
 @Mapper

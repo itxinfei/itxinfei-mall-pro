@@ -6,7 +6,7 @@ import org.apache.ibatis.annotations.Mapper;
 
 /**
  * sku信息
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-10 04:05:29
  */
 @Mapper

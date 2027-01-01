@@ -3,7 +3,7 @@ package com.itxinfei.mallpro.utils;
 /**
  * 自定义异常
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @email sunlightcs@gmail.com
  * @date 2016年10月27日 下午10:11:27
  */

@@ -5,7 +5,7 @@ import lombok.Data;
 /**
  * Auto-generated: 2019-11-26 10:50:34
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 @Data
 public class Attr {

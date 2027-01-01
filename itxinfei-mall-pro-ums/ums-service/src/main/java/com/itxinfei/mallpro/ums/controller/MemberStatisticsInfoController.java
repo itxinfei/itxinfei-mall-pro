@@ -14,7 +14,7 @@ import com.itxinfei.mallpro.ums.service.MemberStatisticsInfoService;
 
 /**
  * 会员统计信息
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  * @since  2020-01-27 19:50:04
  */
 

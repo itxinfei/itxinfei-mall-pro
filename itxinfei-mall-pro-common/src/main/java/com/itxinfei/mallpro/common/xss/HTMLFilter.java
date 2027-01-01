@@ -36,9 +36,9 @@ import java.util.regex.Pattern;
  * performance), please contact us.  The latest version of this
  * source, and our contact details, can be found at http://xss-html-filter.sf.net
  *
- * @author itxinfei
- * @author itxinfei
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
+ * @author itxinfei（心飞为你飞）
+ * @author itxinfei（心飞为你飞）
  */
 public final class HTMLFilter {
 

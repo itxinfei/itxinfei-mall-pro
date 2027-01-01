@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2026 itxinfei
+ * Copyright (c) 2026 itxinfei（心飞为你飞）
  *
 
  *
@@ -11,7 +11,7 @@ package com.itxinfei.mallpro.common.utils;
 /**
  * 常量
  *
- * @author itxinfei
+ * @author itxinfei（心飞为你飞）
  */
 public class Constant {
 	/** 超级管理员ID */
@@ -39,7 +39,7 @@ public class Constant {
 	/**
 	 * 菜单类型
 	 *
-	 * @author itxinfei
+	 * @author itxinfei（心飞为你飞）
 	 * @email sunlightcs@gmail.com
 	 * @date 2016年11月15日 下午1:24:29
 	 */
@@ -71,7 +71,7 @@ public class Constant {
     /**
      * 定时任务状态
      *
-     * @author itxinfei
+     * @author itxinfei（心飞为你飞）
      * @email sunlightcs@gmail.com
      * @date 2016年12月3日 上午12:07:22
      */
