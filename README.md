@@ -262,7 +262,7 @@ npm run build      # 生产构建
 - 微信公众号「心飞为你飞」，扫码关注：
 
 <p align="center">
-  <img src="wechat-qr.jpg" alt="心飞为你飞 公众号二维码" width="160">
+  <img src="wechat-qr.jpg" alt="心飞为你飞 个人主页二维码" width="160">
 </p>
 
 ## 常见问题（FAQ）
