@@ -37,9 +37,9 @@ CREATE TABLE `pms_attr` (
 /*Data for the table `pms_attr` */
 
 insert  into `pms_attr`(`attr_id`,`attr_name`,`search_type`,`value_type`,`icon`,`value_select`,`attr_type`,`enable`,`catelog_id`,`show_desc`) values 
-(1,'电池容量',1,0,'http://gulimall.oss-cn-shanghai.aliyuncs.com/2019-07-23/83ff5db8-6cf2-4dc8-8cea-9e82c477383f_u43.png','[\"3000mAh\",\"4000mAh\",\"5000mAh\"]',1,NULL,225,NULL),
-(2,'尺寸',0,0,'http://gulimall.oss-cn-shanghai.aliyuncs.com/2019-07-23/059e04c6-ece0-438f-84af-7572f4abad91_u43.png','[\"42\",\"55\",\"65\",\"100\"]',0,NULL,225,NULL),
-(3,'颜色',0,0,'http://gulimall.oss-cn-shanghai.aliyuncs.com/2019-07-24/dd9d0bbe-89ef-46db-818c-48fbace69ba4_u43.png','[\"黑色\",\"白色\",\"粉色\"]',0,1,225,NULL),
+(1,'电池容量',1,0,'','[\"3000mAh\",\"4000mAh\",\"5000mAh\"]',1,NULL,225,NULL),
+(2,'尺寸',0,0,'','[\"42\",\"55\",\"65\",\"100\"]',0,NULL,225,NULL),
+(3,'颜色',0,0,'','[\"黑色\",\"白色\",\"粉色\"]',0,1,225,NULL),
 (4,'内存',0,0,'','6g,8g',0,1,225,0),
 (5,'屏幕',1,1,'','4,5,6,7',1,1,225,1);
 
@@ -102,7 +102,7 @@ CREATE TABLE `pms_brand` (
 /*Data for the table `pms_brand` */
 
 insert  into `pms_brand`(`brand_id`,`name`,`logo`,`descript`,`show_status`,`first_letter`,`sort`) values 
-(4,'京东','http://gulimall.oss-cn-shanghai.aliyuncs.com/2019-07-18/299c55e31d7f50ae4dc85faa90d6f445_121_121.jpg','www.jd.com',1,'j',NULL),
+(4,'京东','','www.jd.com',1,'j',NULL),
 (5,'小米','https://jdbc.oss-cn-beijing.aliyuncs.com/gmall/2020/01/11/ef9916bb-acfa-478f-811c-6d891a92bda7_logo.png','Are you OK',1,'X',NULL);
 
 /*Table structure for table `pms_category` */
